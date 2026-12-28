@@ -269,7 +269,7 @@ export function Projects() {
       case "grocery-carrier":
         return (
           <div className="feat-media" data-rv="clip">
-            <Slider slides={bagSlides} label="Grocery carrier" />
+            <Slider slides={bagSlides} label="Grocery carrier" editorial />
           </div>
         );
       case "mecenat":
@@ -333,7 +333,7 @@ export function Projects() {
       {PROJECTS.map((p, i) => {
         const isOpen = open[p.id] === true;
         const style = { "--bg": p.bg, "--fg": p.fg, "--ac": p.ac, "--next": p.next } as CSSProperties;
-        const cls = ["feat", p.layout, p.rev ? "rev" : "", i % 2 === 1 ? "num-left" : ""].filter(Boolean).join(" ");
+        const cls = ["feat", p.layout, p.id === "grocery-carrier" ? "carrier" : "", p.rev ? "rev" : "", i % 2 === 1 ? "num-left" : ""].filter(Boolean).join(" ");
         const storyId = `story-${p.id}`;
         return (
           <article className={cls} style={style} id={`project-${p.id}`} key={p.id} data-p="">

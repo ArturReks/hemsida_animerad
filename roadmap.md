@@ -1,5 +1,5 @@
 # Current work
-- [x] Simplify the Projects landing and make its halftone field interactive.
-- [x] Reduce profile skills and strengthen home work-link feedback.
-- [x] Move direct contact details to the bottom of every page.
-- [x] Check desktop, phone and reduced-motion behaviour.
+- [x] Rebalance Grocery Carrier text and photos with editorial controls.
+- [x] Remove the residual Design layer behind Analyse while retaining transitions.
+- [x] Slim down the shared contact footer.
+- [x] Verify photo switching, stage transitions and desktop/phone layouts.

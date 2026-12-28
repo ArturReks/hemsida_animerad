@@ -5,18 +5,20 @@ type SliderProps = {
   label: string;
   /** Show images uncropped and in colour (presentation slides). */
   plain?: boolean;
+  editorial?: boolean;
   slideStyle?: CSSProperties;
   style?: CSSProperties;
   onSlideClick?: (index: number) => void;
 };
 
-export function Slider({ slides, label, plain, slideStyle, style, onSlideClick }: SliderProps) {
+export function Slider({ slides, label, plain, editorial, slideStyle, style, onSlideClick }: SliderProps) {
   const [index, setIndex] = useState(0);
   const total = slides.length;
   const move = (dir: number) => setIndex((i) => (i + dir + total) % total);
 
   return (
-    <div className={plain ? "slider plain" : "slider"} style={style} role="group" aria-label={label}>
+    <div className={["slider", plain ? "plain" : "", editorial ? "editorial" : ""].filter(Boolean).join(" ")} style={style} role="group" aria-label={label}>
+      <div className="slider-window">
       <div className="slider-track" style={{ transform: `translateX(-${index * 100}%)` }}>
         {slides.map((src, i) =>
           onSlideClick ? (
@@ -38,14 +40,17 @@ export function Slider({ slides, label, plain, slideStyle, style, onSlideClick }
           ),
         )}
       </div>
+      </div>
+      <div className="slider-navigation">
       <button type="button" className="slider-btn prev" aria-label="Previous image" onClick={() => move(-1)}>
-        ←
+        {editorial ? "← Previous" : "←"}
       </button>
       <button type="button" className="slider-btn next" aria-label="Next image" onClick={() => move(1)}>
-        →
+        {editorial ? "Next →" : "→"}
       </button>
       <div className="slider-counter" aria-live="polite">
         {index + 1} / {total}
+      </div>
       </div>
     </div>
   );
