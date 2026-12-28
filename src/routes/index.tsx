@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import type { CSSProperties, PointerEvent } from "react";
+import { useState, type CSSProperties, type PointerEvent } from "react";
 
 import { teaserImages } from "@/assets/media";
 import { ContactForm } from "@/components/portfolio/ContactForm";
@@ -119,14 +119,25 @@ const COURSES = [
   "Introduction to AI",
 ];
 
+const FORMULA_STAGES = [
+  { name: "Design", title: "CAD & collaboration", text: "I develop CAD models through the full design process in Siemens NX, collaborating with the team through Siemens Teamcenter.", detail: "My responsibilities: the firewall and additive manufacturing." },
+  { name: "Analyse", title: "Composite simulation", text: "I use ANSYS composite analysis to select fibre orientations and core thickness to meet stiffness requirements under representative load cases.", detail: "My contribution: the carbon fibre reinforced polymer (CFRP) monocoque chassis." },
+  { name: "Make & test", title: "From simulation to physical panels", text: "I made and tested panels using a hydraulic press, then compared the results with ANSYS composite simulation predictions.", detail: "Development and manufacture of the CFRP monocoque chassis." },
+];
+
 function Index() {
   const ref = useSiteMotion();
+  const [formulaStage, setFormulaStage] = useState(0);
   /** The cover's layers drift a little with the mouse (CSS reads --mx / --my). */
   const onCoverMove = (e: PointerEvent<HTMLElement>) => {
     if (e.pointerType !== "mouse") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const r = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
     e.currentTarget.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+    e.currentTarget.style.setProperty("--cx", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--cy", `${e.clientY - r.top}px`);
+    e.currentTarget.style.setProperty("--active", "1");
   };
 
   return (
@@ -137,7 +148,8 @@ function Index() {
       <main>
         <section id="hero" className="cover" data-p="">
           <h1 className="sr-only">Artur Rekstad — industrial design engineer and product designer</h1>
-          <div className="cover-poster" onPointerMove={onCoverMove}>
+          <div className="cover-poster" onPointerMove={onCoverMove} onPointerLeave={(e) => e.currentTarget.style.setProperty("--active", "0")}>
+            <div className="cover-response dots" aria-hidden="true" />
             <div className="cover-meta label">
               <span>Portfolio — 2026</span>
               <span className="dim">Industrial Design Engineering · Chalmers University of Technology</span>
@@ -205,9 +217,10 @@ function Index() {
                 </a>
               </div>
             </div>
+            <HalftoneEdge to="var(--haze)" />
           </section>
 
-        <section id="about" className="about" data-p="">
+        <section id="about" className="about" data-p="" aria-label="Profile">
           <div className="about-grid">
             <div className="about-text">
               <div className="about-tag label">
@@ -222,11 +235,11 @@ function Index() {
                   <em key="e">Artur.</em>,
                 ]}
               />
-              <p className="about-state" data-rv="up">
+              <p className="about-state">
                 I like products that are <em>thought through</em> from both ends — who will use them, and how
                 they will actually be made.
               </p>
-              <div className="about-body" data-rv="up">
+              <div className="about-body">
                 <p>
                   I'm doing my master's in Industrial Design Engineering at Chalmers University of Technology
                   in Gothenburg, after finishing my bachelor's in the same programme. My projects so far span
@@ -299,6 +312,22 @@ function Index() {
 
         <Projects />
 
+        <section id="formula" className="formula" data-p="" aria-label="Formula Student">
+          <div className="formula-kicker label"><span>03 / Engineering in practice</span><span>Course project · September 2026 — Present</span></div>
+          <Lines className="formula-title display" label="Chalmers Formula Student" lines={["Chalmers", <em key="formula">Formula</em>, "Student"]} />
+          <p className="formula-lead">Designing, simulating and making — as part of the Chalmers Formula Student team.</p>
+          <div className="formula-workflow">
+            <div className="formula-selector" role="group" aria-label="Explore Formula Student work">
+              {FORMULA_STAGES.map((stage, i) => <button type="button" key={stage.name} aria-pressed={formulaStage === i} aria-controls={`formula-stage-${i}`} onClick={() => setFormulaStage(i)}><span className="label">0{i + 1}</span><span>{stage.name}</span><i aria-hidden="true">↗</i></button>)}
+            </div>
+            <div className="formula-panels" aria-hidden="true" style={{ "--layer": formulaStage } as CSSProperties}><i /><i /><i /><span className="label">Composite layers / schematic</span></div>
+            <div className="formula-detail">
+              {FORMULA_STAGES.map((stage, i) => <div key={stage.name} id={`formula-stage-${i}`} hidden={formulaStage !== i}><h3>{stage.title}</h3><p>{stage.text}</p><p className="formula-responsibility">{stage.detail}</p></div>)}
+            </div>
+          </div>
+          <HalftoneEdge to="var(--ultra)" />
+        </section>
+
         <Link to="/grafisk" viewTransition className="teaser" data-p="" data-cursor="Open">
           <div className="teaser-head">
             <Lines
@@ -311,7 +340,7 @@ function Index() {
                 </>,
               ]}
             />
-            <span className="label">03 — Posters, photography &amp; art direction · Open the archive →</span>
+            <span className="label">04 — Posters, photography &amp; art direction · Open the archive →</span>
           </div>
           <div className="rail" aria-hidden="true">
             {teaserImages.map((g) => (
@@ -324,7 +353,7 @@ function Index() {
         <section id="cv" className="cv" data-p="">
           <div className="cv-orb dots plx" aria-hidden="true" />
           <div className="label dim" style={{ marginBottom: "2rem", display: "flex", gap: "1.5rem" }}>
-            <span>04</span>
+            <span>05</span>
             <span>Curriculum vitae</span>
           </div>
           <Lines
@@ -380,7 +409,7 @@ function Index() {
 
         <section id="contact" className="contact" data-p="">
           <div className="label" style={{ marginBottom: "2rem", display: "flex", gap: "1.5rem" }}>
-            <span>05</span>
+            <span>06</span>
             <span>Contact</span>
           </div>
           <Lines

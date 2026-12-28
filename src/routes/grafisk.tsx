@@ -137,6 +137,7 @@ function GalleryPage() {
               <Duo
                 src={large ? img.full : img.thumb}
                 alt={img.category === "grafisk" ? `Graphic design work ${tag}` : `Photograph ${tag}`}
+                mode="hover"
                 reveal="clip"
                 eager={i < 2}
                 style={{ "--ar": `${img.width} / ${img.height}` } as CSSProperties}

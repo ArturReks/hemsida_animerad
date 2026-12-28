@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 const SECTIONS = [
   { hash: "about", label: "About" },
   { hash: "projects", label: "Projects" },
+  { hash: "formula", label: "Formula Student" },
   { hash: "cv", label: "CV" },
   { hash: "contact", label: "Contact" },
 ];
@@ -96,7 +97,7 @@ export function SiteNav({ home = false }: { home?: boolean }) {
         <div>
           {gallery(
             <>
-              <span className="label">05</span>
+              <span className="label">06</span>
               Photo &amp; Design
             </>,
           )}

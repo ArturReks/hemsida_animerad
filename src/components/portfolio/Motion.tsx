@@ -14,6 +14,13 @@ export function useSiteMotion(key: string = "") {
     const root = ref.current;
     if (!root) return;
     const reveals = root.querySelectorAll<HTMLElement>("[data-rv]");
+    const revealVisible = () => {
+      reveals.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight) el.classList.add("in");
+      });
+    };
+    revealVisible();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       reveals.forEach((el) => el.classList.add("in"));
       return;
@@ -28,7 +35,7 @@ export function useSiteMotion(key: string = "") {
           }
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
+      { threshold: 0, rootMargin: "0px" },
     );
     reveals.forEach((el) => {
       if (!el.classList.contains("in")) io.observe(el);
@@ -43,8 +50,12 @@ export function useSiteMotion(key: string = "") {
       for (const el of tracked) {
         const r = el.getBoundingClientRect();
         next.push([el, Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)))]);
+        if (el.classList.contains("cover")) {
+          el.style.setProperty("--exit", Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh))).toFixed(4));
+        }
       }
       for (const [el, p] of next) el.style.setProperty("--p", p.toFixed(4));
+      revealVisible();
     };
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -62,12 +73,14 @@ export function useSiteMotion(key: string = "") {
     root.querySelectorAll<HTMLElement>("[data-p]").forEach((el) => pio.observe(el));
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", schedule);
 
     return () => {
       io.disconnect();
       pio.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      window.removeEventListener("hashchange", schedule);
       if (raf) cancelAnimationFrame(raf);
     };
   }, [key]);

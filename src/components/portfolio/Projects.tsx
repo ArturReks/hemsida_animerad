@@ -199,7 +199,7 @@ const PROJECTS: Project[] = [
     bg: "var(--haze)",
     fg: "var(--ink)",
     ac: "var(--ultra)",
-    next: "var(--ultra)",
+    next: "var(--night)",
   },
 ];
 
@@ -323,13 +323,6 @@ export function Projects() {
               <span className="label dim">{k.cap}</span>
             </button>
           ))}
-        </div>
-      );
-    }
-    if (p.id === "speaker") {
-      return (
-        <div className="story-media">
-          <img src={media.speaker} alt="Speaker" loading="lazy" width={1276} height={715} style={{ width: "100%", height: "auto", display: "block" }} />
         </div>
       );
     }

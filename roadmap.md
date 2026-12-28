@@ -1,5 +1,6 @@
 # Current work
-- [x] Recompose the portrait-free cover with a distinct animated exit.
-- [x] Blend section colours and motion; remove the neon discipline band.
-- [x] Make story and presentation actions part of the editorial layout.
-- [x] Check desktop, phone, reduced motion, and changed interactions.
+- [x] Fix the washed-out cover and profile visibility.
+- [x] Remove the expanded speaker photo while keeping its halftone.
+- [x] Add an interactive Formula Student section grounded in the CV.
+- [x] Add a reactive cover background, individual-photo hover, and interaction-led navigation.
+- [x] Verify desktop, phone, direct anchors, and reduced motion.
