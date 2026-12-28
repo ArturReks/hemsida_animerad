@@ -79,15 +79,15 @@ function GalleryPage() {
   const close = useCallback(() => setLightIndex(null), []);
 
   return (
-    <div className="ar" ref={ref}>
+    <div className="ar archive-page" ref={ref}>
       <Atmosphere />
       <SiteNav />
 
       <header className="g-hero" data-p="">
         <div className="orb dots plx" aria-hidden="true" />
-        <div className="label dim" style={{ marginBottom: "2rem", display: "flex", gap: "1.5rem", position: "relative" }}>
-          <span>Archive</span>
-          <span>Visual work</span>
+        <div className="g-masthead label">
+          <Link to="/" viewTransition>Artur Rekstad / Portfolio</Link>
+          <span>04 — Visual archive</span>
         </div>
         <Lines
           as="h1"
@@ -100,6 +100,7 @@ function GalleryPage() {
             </>,
           ]}
         />
+        <div className="g-edition label"><span>Image, type &amp; composition</span><span>{galleryImages.length} works / An ongoing collection</span></div>
         <div className="g-bar">
           <p>Photography · Graphic design · Art direction</p>
           <div className="filters" role="group" aria-label="Filter works">
@@ -120,28 +121,34 @@ function GalleryPage() {
         </div>
       </header>
 
-      <main className="gallery" style={{ opacity: fading ? 0 : 1 }}>
+      <main className="g-sheet" aria-label="Visual archive">
+      <div className="g-sheet-head label"><span>{filter === "alla" ? "The collection" : filter === "foto" ? "Photography" : "Graphic design"}</span><span>Hover to develop · Click to inspect</span></div>
+      <div className="gallery" style={{ opacity: fading ? 0 : 1 }}>
         {visible.map((img, i) => {
-          const tag = (img.category === "grafisk" ? "GD." : "PH.") + String(i + 1).padStart(2, "0");
-          const slot = i % 8;
-          const large = slot === 0 || slot === 3 || slot === 4 || slot === 7;
+          const tag = (img.category === "grafisk" ? "GD." : "PH.") + String(galleryImages.filter((g) => g.category === img.category).indexOf(img) + 1).padStart(2, "0");
           return (
             <button
               type="button"
-              className={`g-item s${slot}`}
+              className={`g-item ${img.category === "grafisk" ? "g-graphic" : "g-photo"}`}
               key={`${filter}-${img.thumb}`}
               aria-label={`Open ${tag}`}
               data-cursor="View"
               onClick={() => setLightIndex(i)}
             >
+              <span className="g-mount">
               <Duo
-                src={large ? img.full : img.thumb}
+                src={img.full}
                 alt={img.category === "grafisk" ? `Graphic design work ${tag}` : `Photograph ${tag}`}
                 mode="hover"
+                tactile
                 reveal="clip"
-                eager={i < 2}
+                eager={i === 0}
+                width={img.width}
+                height={img.height}
                 style={{ "--ar": `${img.width} / ${img.height}` } as CSSProperties}
               />
+              <span className="g-inspect label" aria-hidden="true">Inspect ↗</span>
+              </span>
               <span className="g-idx label">
                 <b>{tag}</b>
                 <span className="dim">{img.category === "grafisk" ? "Graphic design" : "Photography"}</span>
@@ -149,6 +156,7 @@ function GalleryPage() {
             </button>
           );
         })}
+      </div>
       </main>
 
       <footer className="g-foot label">

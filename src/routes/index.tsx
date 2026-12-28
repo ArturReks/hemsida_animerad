@@ -328,7 +328,7 @@ function Index() {
           <HalftoneEdge to="var(--ultra)" />
         </section>
 
-        <Link to="/grafisk" viewTransition className="teaser" data-p="" data-cursor="Open">
+        <Link to="/grafisk" viewTransition className="teaser" data-p="" data-cursor="Open" aria-label="04 — Photo & Design. Open the archive">
           <div className="teaser-head">
             <Lines
               className="display"
@@ -344,7 +344,7 @@ function Index() {
           </div>
           <div className="rail" aria-hidden="true">
             {teaserImages.map((g) => (
-              <Duo key={g.thumb} src={g.thumb} alt="" mode="hover" width={g.width} height={g.height} />
+              <Duo key={g.thumb} src={g.full} alt="" mode="hover" tactile width={g.width} height={g.height} />
             ))}
           </div>
           <HalftoneEdge to="var(--ink)" />

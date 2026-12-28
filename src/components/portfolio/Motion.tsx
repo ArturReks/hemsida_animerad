@@ -1,4 +1,4 @@
-import { createElement, useEffect, useId, useRef, type CSSProperties, type ReactNode } from "react";
+import { createElement, useEffect, useId, useRef, type CSSProperties, type ReactNode, type PointerEvent as ReactPointerEvent } from "react";
 
 /**
  * Wires up the page's scroll motion:
@@ -210,18 +210,30 @@ type DuoProps = {
   width?: number;
   height?: number;
   eager?: boolean;
+  tactile?: boolean;
 };
 
 /** Image printed as a two-colour halftone (colours from --duo-light / --duo-dark). */
-export function Duo({ src, alt, mode = "develop", reveal, className = "", style, width, height, eager }: DuoProps) {
-  const cls = ["duo", mode === "develop" ? "develop" : "", mode === "hover" ? "hover-color" : "", className]
+export function Duo({ src, alt, mode = "develop", reveal, className = "", style, width, height, eager, tactile }: DuoProps) {
+  const cls = ["duo", mode === "develop" ? "develop" : "", mode === "hover" ? "hover-color" : "", tactile ? "tactile" : "", className]
     .filter(Boolean)
     .join(" ");
   const load = eager ? {} : { loading: "lazy" as const };
   const size = width && height ? { width, height } : {};
+  const move = (e: ReactPointerEvent<HTMLSpanElement>) => {
+    if (!tactile || e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    el.style.setProperty("--photo-x", `${x * 100}%`);
+    el.style.setProperty("--photo-y", `${y * 100}%`);
+    el.style.setProperty("--photo-dx", `${(x - 0.5) * 6}px`);
+    el.style.setProperty("--photo-dy", `${(y - 0.5) * 6}px`);
+  };
   return (
-    <span className={cls} style={style} {...(mode === "develop" || reveal ? { "data-rv": reveal ?? "" } : {})}>
-      <img className="duo-g" src={src} alt={alt} {...size} {...load} />
+    <span className={cls} style={style} onPointerMove={move} onPointerLeave={(e) => { e.currentTarget.style.setProperty("--photo-dx", "0px"); e.currentTarget.style.setProperty("--photo-dy", "0px"); }} {...(mode === "develop" || reveal ? { "data-rv": reveal ?? "" } : {})}>
+      <img className="duo-g" src={src} alt={alt} {...size} {...load} {...(eager ? { fetchPriority: "high" } : {})} />
       {mode !== "static" ? <img className="duo-c" src={src} alt="" aria-hidden="true" {...load} /> : null}
     </span>
   );
