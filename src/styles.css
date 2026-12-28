@@ -415,7 +415,7 @@ body { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.5; ove
 .ar .feat.wide.carrier .feat-note { max-width: 30ch; }
 /* variant: object on black */
 .ar .feat.object .feat-media { grid-column: 5 / 13; grid-row: 1; margin-top: -4vw; }
-.ar .feat.object .feat-media img { width: 100%; height: auto; display: block; mix-blend-mode: screen; transform: scale(calc(0.9 + var(--p) * 0.35)) rotate(calc((var(--p) - 0.5) * -8deg)); will-change: transform; }
+.ar .feat.object .feat-media img { width: 100%; height: auto; display: block; transform: scale(calc(0.9 + var(--p) * 0.35)) rotate(calc((var(--p) - 0.5) * -8deg)); will-change: transform; }
 .ar .feat.object .feat-head { grid-column: 1 / 9; grid-row: 1; align-self: start; }
 .ar .feat.object .halo { position: absolute; inset: 8% 12%; border-radius: 50%; color: var(--coral); opacity: 0.5; --dot: 14px; z-index: -1; mask-image: radial-gradient(circle, #000 20%, transparent 70%); }
 /* variant: tilt (slides fan) */
