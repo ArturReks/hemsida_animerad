@@ -552,25 +552,31 @@ body { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.5; ove
 .ar .lb-arrow.prev { left: 1rem; }
 .ar .lb-arrow.next { right: 1rem; }
 
-/* ---- photo & design: a darkroom cover and a lilac contact sheet ---- */
-.ar .archive-page { background: var(--ink); }
-.ar .g-hero { position: relative; padding: clamp(5rem, 8vw, 8rem) var(--pad) 3rem; overflow: hidden; background: var(--night); }
+/* ---- photo & design: a continuous interactive lilac canvas ---- */
+.ar.archive-page { background: var(--haze); color: var(--ink); position: relative; isolation: isolate; }
+.ar .archive-field { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.ar .archive-field-dots { position: absolute; inset: 0; background-image: radial-gradient(circle, var(--ultra) 1.5px, transparent 1.8px); background-size: 16px 16px; mask-image: radial-gradient(circle 240px at var(--bg-x, 70%) var(--bg-y, 25%), var(--ink), transparent); opacity: calc(var(--bg-active, 0) * 0.22); transition: opacity 0.7s ease; }
+.ar .g-hero, .ar .g-sheet, .ar .g-foot { position: relative; z-index: 1; }
+.ar.archive-page .nav { color: var(--ink); }
+.ar.archive-page .nav.solid { background: color-mix(in oklab, var(--haze) 94%, transparent); }
+.ar.archive-page .nav-logo em { color: var(--ultra); }
+.ar .g-hero { padding: clamp(5rem, 8vw, 8rem) var(--pad) 3rem; overflow: hidden; background: transparent; }
 .ar .g-masthead, .ar .g-edition { position: relative; display: flex; justify-content: space-between; gap: 1rem; }
-.ar .g-masthead { padding-bottom: 1rem; border-bottom: 1px solid color-mix(in oklab, var(--haze) 30%, transparent); margin-bottom: 2.5rem; }
+.ar .g-masthead { padding-bottom: 1rem; border-bottom: 1px solid color-mix(in oklab, var(--ink) 25%, transparent); margin-bottom: 2.5rem; }
 .ar .g-masthead a { text-decoration: none; }
-.ar .g-masthead a:hover { color: var(--coral); }
+.ar .g-masthead a:hover { color: var(--ultra); }
 .ar .g-hero h1 { font-size: clamp(4rem, 13vw, 190px); margin: 0; position: relative; }
-.ar .g-hero h1 em { color: var(--coral); }
+.ar .g-hero h1 em { color: var(--ultra); }
 .ar .g-hero h1 .ln:nth-child(2) { margin-left: 14vw; }
-.ar .g-hero .orb { position: absolute; right: 6vw; top: 9rem; width: min(35vw, 500px); aspect-ratio: 1; border-radius: 50%; color: var(--ultra); --dot: 13px; mask-image: linear-gradient(200deg, var(--ink), transparent 85%); --amt: 70px; }
-.ar .g-edition { margin-top: 2rem; padding-bottom: 1.2rem; border-bottom: 1px solid color-mix(in oklab, var(--haze) 30%, transparent); }
+.ar .g-hero .orb { position: absolute; right: 6vw; top: 9rem; width: min(35vw, 500px); aspect-ratio: 1; border-radius: 50%; color: var(--ultra); --dot: 13px; mask-image: linear-gradient(200deg, var(--ink), transparent 85%); --amt: 70px; opacity: 0.35; translate: var(--bg-dx, 0px) var(--bg-dy, 0px); transition: translate 0.8s var(--ease); }
+.ar .g-edition { margin-top: 2rem; padding-bottom: 1.2rem; border-bottom: 1px solid color-mix(in oklab, var(--ink) 25%, transparent); }
 .ar .g-bar { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-top: 2rem; position: relative; }
 .ar .g-bar p { margin: 0; font-family: var(--font-serif); font-size: clamp(1.3rem, 2vw, 2rem); line-height: 1.2; max-width: 25ch; }
 .ar .filters { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-.ar .filter-btn { background: none; border: 0; border-bottom: 1px solid transparent; border-radius: 0; color: var(--haze); font-family: var(--font-display); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.7rem 0; cursor: pointer; transition: color 0.5s, border-color 0.5s; }
-.ar .filter-btn:hover, .ar .filter-btn.active { border-color: var(--coral); color: var(--coral); }
+.ar .filter-btn { background: none; border: 0; border-bottom: 1px solid transparent; border-radius: 0; color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.7rem 0; cursor: pointer; transition: color 0.5s, border-color 0.5s; }
+.ar .filter-btn:hover, .ar .filter-btn.active { border-color: var(--ultra); color: var(--ultra); }
 .ar .filter-btn sup { margin-left: 0.4em; opacity: 0.7; }
-.ar .g-sheet { background: var(--haze); color: var(--ink); padding: 2rem var(--pad) 6rem; }
+.ar .g-sheet { background: transparent; color: var(--ink); padding: 2rem var(--pad) 6rem; }
 .ar .g-sheet-head { max-width: 1280px; margin: 0 auto 2rem; display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid color-mix(in oklab, var(--ink) 25%, transparent); }
 .ar .gallery { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem clamp(2rem, 5vw, 5rem); align-items: start; transition: opacity 0.4s ease; }
 .ar .g-item { position: relative; display: block; width: 100%; background: none; border: 0; padding: 0; cursor: zoom-in; color: inherit; text-align: left; min-width: 0; }
@@ -587,7 +593,7 @@ body { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.5; ove
 .ar .g-item:hover .g-inspect, .ar .g-item:focus-visible .g-inspect { opacity: 1; transform: none; }
 .ar .g-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.6rem var(--pad) 2.4rem; }
 .ar .g-foot a { text-decoration: none; }
-.ar .g-foot a:hover { color: var(--coral); }
+.ar .g-foot a:hover { color: var(--ultra); }
 
 /* A photo develops slowly outwards from the pointer, with a restrained optical drift. */
 .ar .duo.tactile .duo-c { clip-path: circle(0% at var(--photo-x, 50%) var(--photo-y, 50%)); transition: clip-path 1.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.4s ease; }
@@ -664,6 +670,8 @@ body { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.5; ove
   .ar .cn1, .ar .cn2, .ar .cover-disc, .ar .ht-edge { transform: none; }
   .ar .ht-edge { opacity: 1; }
   .ar .cover-response { display: none; }
+  .ar .archive-field { display: none; }
+  .ar .g-hero .orb { translate: none; transition: none; }
   .ar .formula-panels i { transition: none; }
   .ar .plx, .ar .band-track, .ar .rail { transform: none; }
   .ar .rail { padding-left: var(--pad); flex-wrap: wrap; width: auto; }

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { z } from "zod";
 
 import { galleryImages } from "@/assets/media";
@@ -41,6 +41,18 @@ function GalleryPage() {
   const [lightIndex, setLightIndex] = useState<number | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const ref = useSiteMotion(filter);
+  const background = useRef<HTMLDivElement>(null);
+
+  function moveBackground(e: PointerEvent<HTMLDivElement>) {
+    if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = background.current;
+    if (!el) return;
+    el.style.setProperty("--bg-x", `${e.clientX}px`);
+    el.style.setProperty("--bg-y", `${e.clientY}px`);
+    el.style.setProperty("--bg-active", "1");
+    e.currentTarget.style.setProperty("--bg-dx", `${(e.clientX / window.innerWidth - 0.5) * 45}px`);
+    e.currentTarget.style.setProperty("--bg-dy", `${(e.clientY / window.innerHeight - 0.5) * 35}px`);
+  }
 
   useEffect(
     () => () => {
@@ -79,7 +91,8 @@ function GalleryPage() {
   const close = useCallback(() => setLightIndex(null), []);
 
   return (
-    <div className="ar archive-page" ref={ref}>
+    <div className="ar archive-page" ref={ref} onPointerMove={moveBackground} onPointerLeave={() => background.current?.style.setProperty("--bg-active", "0")}>
+      <div className="archive-field" ref={background} aria-hidden="true"><div className="archive-field-dots" /></div>
       <Atmosphere />
       <SiteNav />
 
