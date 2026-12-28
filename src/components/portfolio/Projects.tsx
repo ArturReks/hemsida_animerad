@@ -127,7 +127,7 @@ const PROJECTS: Project[] = [
     bg: "var(--coral)",
     fg: "var(--ink)",
     ac: "var(--ultra)",
-    next: "var(--acid)",
+    next: "var(--haze)",
   },
   {
     id: "mecenat",
@@ -153,7 +153,7 @@ const PROJECTS: Project[] = [
     ],
     layout: "split",
     rev: true,
-    bg: "var(--acid)",
+    bg: "var(--haze)",
     fg: "var(--ink)",
     ac: "var(--ultra)",
     next: "var(--ink)",
@@ -235,7 +235,7 @@ export function Projects() {
       case "climbing-holds":
         return (
           <div className="feat-bg" aria-hidden="true">
-            <Duo src={kandImages[0]?.full ?? ""} alt="" mode="static" className="zoom" style={{ "--duo-light": "oklch(0.74 0.13 300)" } as CSSProperties} />
+            <Duo src={kandImages[0]?.full ?? ""} alt="" mode="static" className="zoom" style={{ "--duo-light": "var(--haze)" } as CSSProperties} />
           </div>
         );
       case "speaker":

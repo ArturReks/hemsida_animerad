@@ -64,9 +64,9 @@ import k2 from "./kand/bild-3.webp.asset.json";
 import k2f from "./kand/bild-3-full.webp.asset.json";
 import k3 from "./kand/poster.webp.asset.json";
 import k3f from "./kand/poster-full.webp.asset.json";
-import heroWebm from "./misc/hero-bg.webm.asset.json";
-import heroMp4 from "./misc/hero-bg.mp4.asset.json";
-import heroPoster from "./misc/hero-poster.jpg.asset.json";
+import portraitCutout from "./portrait/artur-cutout.webp.asset.json";
+import portraitFull from "./portrait/artur-portrait.webp.asset.json";
+import portraitSmall from "./portrait/artur-portrait-1100.webp.asset.json";
 import kettle from "./misc/kettle.webp.asset.json";
 import poster from "./misc/poster.webp.asset.json";
 import posterFull from "./misc/poster-full.webp.asset.json";
@@ -113,10 +113,15 @@ export const kandImages: { src: string; full: string; cap: string }[] = [
   { src: k2.url, full: k2f.url, cap: "Image 3" },
   { src: k3.url, full: k3f.url, cap: "A1 Poster" },
 ];
+/** Artur's own portrait: the cut-out figure for the cover, and the full photograph. */
+export const portrait = {
+  cutout: portraitCutout.url,
+  cutoutWidth: 887,
+  cutoutHeight: 1102,
+  full: portraitFull.url,
+  small: portraitSmall.url,
+};
 export const media = {
-  heroWebm: heroWebm.url,
-  heroMp4: heroMp4.url,
-  heroPoster: heroPoster.url,
   kettle: kettle.url,
   poster: poster.url,
   posterFull: posterFull.url,

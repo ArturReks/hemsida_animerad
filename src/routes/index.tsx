@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import type { CSSProperties } from "react";
+import type { CSSProperties, PointerEvent } from "react";
 
-import { bagSlides, kandImages, media, teaserImages } from "@/assets/media";
+import { portrait, teaserImages } from "@/assets/media";
 import { ContactForm } from "@/components/portfolio/ContactForm";
 import { Atmosphere, Duo, HalftoneEdge, Lines, useSiteMotion } from "@/components/portfolio/Motion";
 import { PROJECT_INDEX, Projects } from "@/components/portfolio/Projects";
@@ -22,7 +22,10 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://arturrekstad.se/" }],
+    links: [
+      { rel: "canonical", href: "https://arturrekstad.se/" },
+      { rel: "preload", as: "image", href: portrait.cutout, type: "image/webp" },
+    ],
   }),
   component: Index,
 });
@@ -121,6 +124,13 @@ const COURSES = [
 
 function Index() {
   const ref = useSiteMotion();
+  /** The cover's layers drift a little with the mouse (CSS reads --mx / --my). */
+  const onCoverMove = (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+    e.currentTarget.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+  };
 
   return (
     <div className="ar" ref={ref}>
@@ -128,44 +138,77 @@ function Index() {
       <SiteNav home />
 
       <main>
-        <section id="hero" className="hero" data-p="">
-          <video className="hero-video" autoPlay muted loop playsInline poster={media.heroPoster} aria-hidden="true">
-            <source src={media.heroWebm} type="video/webm" />
-            <source src={media.heroMp4} type="video/mp4" />
-          </video>
-          <div className="hero-tint" />
-          <div className="hero-shade" />
-          <div className="hero-sun plx" aria-hidden="true">
-            <i />
-            <i className="dots" />
+        <section id="hero" className="cover" style={{ "--cut": `url(${portrait.cutout})` } as CSSProperties}>
+          <h1 className="sr-only">Artur Rekstad — industrial design engineer and product designer</h1>
+          <div className="cover-poster" data-p="" onPointerMove={onCoverMove}>
+            <div className="cover-meta label">
+              <span>Portfolio — 2026</span>
+              <span className="dim">Industrial Design Engineering · Chalmers University of Technology</span>
+              <span className="status">Looking for a summer job or internship in industrial design or product development</span>
+            </div>
+            <div className="cover-disc" aria-hidden="true">
+              <i />
+              <i className="dots" />
+            </div>
+            <p className="cover-side label dim" aria-hidden="true">
+              Gothenburg, Sweden — 57.71° N, 11.97° E
+            </p>
+            <span className="cn cn1 display" aria-hidden="true">
+              <span>Artur</span>
+            </span>
+            <div className="cover-stage">
+              <div className="cover-fig">
+                <span className="cover-ht dots" aria-hidden="true" />
+                <img
+                  src={portrait.cutout}
+                  alt="Portrait of Artur Rekstad"
+                  width={portrait.cutoutWidth}
+                  height={portrait.cutoutHeight}
+                  fetchPriority="high"
+                />
+              </div>
+            </div>
+            <ul className="cover-toc label" aria-label="In this portfolio">
+              <li className="dim">In this issue</li>
+              {PROJECT_INDEX.slice(0, 3).map((p, i) => (
+                <li key={p.id}>
+                  <a href={`#project-${p.id}`}>
+                    <span className="dim">{String(i + 1).padStart(2, "0")}</span>
+                    <span>{p.name}</span>
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href="#projects">
+                  <span className="dim">+{PROJECT_INDEX.length - 3}</span>
+                  <span>All projects ↓</span>
+                </a>
+              </li>
+            </ul>
+            <span className="cn cn2 display" aria-hidden="true">
+              <span>Rekstad</span>
+            </span>
           </div>
-          <p className="hero-side label dim">Portfolio — Gothenburg, Sweden — 57.71° N, 11.97° E</p>
 
-          <div className="hero-top label">
-            <span>Industrial Design Engineering</span>
-            <span className="dim">Chalmers University of Technology</span>
-          </div>
-          <h1 className="hero-title display" aria-label="Design meets engineering.">
-            <span className="ln l1" aria-hidden="true">
-              <span>Design</span>
-            </span>
-            <span className="ln l2" aria-hidden="true">
-              <span>
-                <em>meets</em>
-              </span>
-            </span>
-            <span className="ln l3" aria-hidden="true">
-              <span>engineering.</span>
-            </span>
-          </h1>
-          <div className="hero-foot">
-            <div>
-              <p className="hero-sub">
+          <div className="cover-band">
+            <Lines
+              as="p"
+              className="cover-say"
+              label="Design meets engineering."
+              lines={[
+                <>
+                  Design <em>meets</em>
+                </>,
+                "engineering.",
+              ]}
+            />
+            <div className="cover-intro" data-rv="up">
+              <p className="cover-sub">
                 I'm Artur — a master's student in Industrial Design Engineering at Chalmers. I work where user
-                research, form and hands-on engineering meet: from interviews and sketches to CAD, composites
-                and things you can actually hold.
+                research, form and hands-on engineering meet: from interviews and sketches to CAD, composites and
+                things you can actually hold.
               </p>
-              <div className="hero-cta">
+              <div className="cover-cta">
                 <a href="#projects" className="btn solid">
                   View my projects ↓
                 </a>
@@ -174,7 +217,6 @@ function Index() {
                 </a>
               </div>
             </div>
-            <p className="status label">Looking for a summer job or internship in industrial design or product development</p>
           </div>
           <HalftoneEdge to="var(--haze)" />
         </section>
@@ -219,19 +261,14 @@ function Index() {
             </div>
             <div className="about-pics">
               <Duo
-                src={kandImages[2]?.full ?? ""}
-                alt="Climbing wall with colourful holds, from the bachelor thesis on climbing holds"
+                src={portrait.full}
+                alt="Artur Rekstad sitting by an open window in warm evening light"
                 className="about-img1 plx"
                 reveal="clip"
-                eager
+                width={1920}
+                height={1282}
               />
-              <Duo
-                src={bagSlides[6] ?? ""}
-                alt="The grocery carrier prototype worn as a backpack on a winter street"
-                className="about-img2 plx"
-                reveal="wipe"
-              />
-              <p className="about-cap label dim">Fig. 01 — Thesis, climbing holds · Fig. 02 — Grocery carrier</p>
+              <p className="about-cap label dim">Fig. 01 — Artur, by the window</p>
             </div>
           </div>
 
