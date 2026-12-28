@@ -555,7 +555,8 @@ body { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.5; ove
 /* ---- photo & design: a continuous interactive lilac canvas ---- */
 .ar.archive-page { background: var(--haze); color: var(--ink); position: relative; isolation: isolate; }
 .ar .archive-field { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.ar .archive-field-dots { position: absolute; inset: 0; background-image: radial-gradient(circle, var(--ultra) 1.5px, transparent 1.8px); background-size: 16px 16px; mask-image: radial-gradient(circle 240px at var(--bg-x, 70%) var(--bg-y, 25%), var(--ink), transparent); opacity: calc(var(--bg-active, 0) * 0.22); transition: opacity 0.7s ease; }
+.ar .archive-field-dots { position: absolute; inset: 0; background-image: radial-gradient(circle, var(--ultra) 3px, transparent 3.5px); background-size: 18px 18px; mask-image: radial-gradient(circle 340px at var(--bg-x, 70%) var(--bg-y, 25%), var(--ink) 20%, transparent); opacity: calc(var(--bg-active, 0) * 0.6); transition: opacity 0.45s ease; }
+.ar .archive-field::after { content: ""; position: absolute; left: var(--bg-x, 70%); top: var(--bg-y, 25%); width: 320px; height: 320px; border: 1px solid var(--ultra); border-radius: 50%; transform: translate(-50%, -50%); opacity: calc(var(--bg-active, 0) * 0.3); transition: opacity 0.45s ease; }
 .ar .g-hero, .ar .g-sheet, .ar .g-foot { position: relative; z-index: 1; }
 .ar.archive-page .nav { color: var(--ink); }
 .ar.archive-page .nav.solid { background: color-mix(in oklab, var(--haze) 94%, transparent); }
@@ -589,7 +590,9 @@ body { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.5; ove
 .ar .g-item .duo img { object-fit: contain; }
 .ar .g-item .g-idx { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: 0.8rem; }
 .ar .g-item .g-idx b { font-weight: 600; color: var(--ultra); }
-.ar .g-inspect { position: absolute; right: 0; bottom: 0.6rem; opacity: 0; transform: translateY(4px); transition: opacity 0.7s, transform 0.7s; color: var(--ultra); }
+.ar .g-inspect { position: absolute; right: 0; bottom: 0.6rem; font-family: var(--font-display); font-size: 1.8rem; opacity: 0; transform: translateY(4px); transition: opacity 0.7s, transform 0.7s; color: var(--ultra); }
+.ar .g-play-hint { color: var(--ultra); }
+@media (hover: none) { .ar .g-play-hint { display: none; } .ar .g-inspect { opacity: 1; transform: none; } }
 .ar .g-item:hover .g-inspect, .ar .g-item:focus-visible .g-inspect { opacity: 1; transform: none; }
 .ar .g-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.6rem var(--pad) 2.4rem; }
 .ar .g-foot a { text-decoration: none; }

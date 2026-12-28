@@ -319,8 +319,7 @@ export function Projects() {
               data-cursor="Zoom"
               onClick={() => setKandIndex(i)}
             >
-              <Duo src={k.src} alt={k.cap} mode="hover" />
-              <span className="label dim">{k.cap}</span>
+              <Duo src={k.src} alt={i === 3 ? "Climbing holds thesis poster" : "Climbing holds thesis photograph"} mode="hover" />
             </button>
           ))}
         </div>
@@ -448,7 +447,7 @@ export function Projects() {
         <Lightbox
           images={kandImages.map((k) => k.full)}
           index={kandIndex}
-          caption={`${kand.cap} · ${kandIndex + 1} / ${kandImages.length}`}
+          caption={`${kandIndex + 1} / ${kandImages.length}`}
           onShift={shiftKand}
           onClose={closeKand}
         />

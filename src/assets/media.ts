@@ -107,11 +107,11 @@ export const galleryImages: GalleryImage[] = [
 
 export const mecenatSlides: string[] = [m1.url, m2.url, m3.url, m4.url, m5.url, m6.url, m7.url, m8.url];
 export const bagSlides: string[] = [b1.url, b2.url, b3.url, b4.url, b5.url, b6.url, b7.url];
-export const kandImages: { src: string; full: string; cap: string }[] = [
-  { src: k0.url, full: k0f.url, cap: "Image 1" },
-  { src: k1.url, full: k1f.url, cap: "Image 2" },
-  { src: k2.url, full: k2f.url, cap: "Image 3" },
-  { src: k3.url, full: k3f.url, cap: "A1 Poster" },
+export const kandImages: { src: string; full: string }[] = [
+  { src: k0.url, full: k0f.url },
+  { src: k1.url, full: k1f.url },
+  { src: k2.url, full: k2f.url },
+  { src: k3.url, full: k3f.url },
 ];
 /** Artur's own portrait: the cut-out figure for the cover, and the full photograph. */
 export const portrait = {

@@ -50,8 +50,8 @@ function GalleryPage() {
     el.style.setProperty("--bg-x", `${e.clientX}px`);
     el.style.setProperty("--bg-y", `${e.clientY}px`);
     el.style.setProperty("--bg-active", "1");
-    e.currentTarget.style.setProperty("--bg-dx", `${(e.clientX / window.innerWidth - 0.5) * 45}px`);
-    e.currentTarget.style.setProperty("--bg-dy", `${(e.clientY / window.innerHeight - 0.5) * 35}px`);
+    e.currentTarget.style.setProperty("--bg-dx", `${(e.clientX / window.innerWidth - 0.5) * 120}px`);
+    e.currentTarget.style.setProperty("--bg-dy", `${(e.clientY / window.innerHeight - 0.5) * 90}px`);
   }
 
   useEffect(
@@ -99,8 +99,7 @@ function GalleryPage() {
       <header className="g-hero" data-p="">
         <div className="orb dots plx" aria-hidden="true" />
         <div className="g-masthead label">
-          <Link to="/" viewTransition>Artur Rekstad / Portfolio</Link>
-          <span>04 — Visual archive</span>
+          <Link to="/" viewTransition>← Portfolio</Link>
         </div>
         <Lines
           as="h1"
@@ -113,9 +112,8 @@ function GalleryPage() {
             </>,
           ]}
         />
-        <div className="g-edition label"><span>Image, type &amp; composition</span><span>{galleryImages.length} works / An ongoing collection</span></div>
         <div className="g-bar">
-          <p>Photography · Graphic design · Art direction</p>
+          <span className="g-play-hint label">Move to play · Hover for colour</span>
           <div className="filters" role="group" aria-label="Filter works">
             {FILTERS.map((f) => (
               <button
@@ -135,7 +133,6 @@ function GalleryPage() {
       </header>
 
       <main className="g-sheet" aria-label="Visual archive">
-      <div className="g-sheet-head label"><span>{filter === "alla" ? "The collection" : filter === "foto" ? "Photography" : "Graphic design"}</span><span>Hover to develop · Click to inspect</span></div>
       <div className="gallery" style={{ opacity: fading ? 0 : 1 }}>
         {visible.map((img, i) => {
           const tag = (img.category === "grafisk" ? "GD." : "PH.") + String(galleryImages.filter((g) => g.category === img.category).indexOf(img) + 1).padStart(2, "0");
@@ -160,11 +157,7 @@ function GalleryPage() {
                 height={img.height}
                 style={{ "--ar": `${img.width} / ${img.height}` } as CSSProperties}
               />
-              <span className="g-inspect label" aria-hidden="true">Inspect ↗</span>
-              </span>
-              <span className="g-idx label">
-                <b>{tag}</b>
-                <span className="dim">{img.category === "grafisk" ? "Graphic design" : "Photography"}</span>
+              <span className="g-inspect" aria-hidden="true">↗</span>
               </span>
             </button>
           );
@@ -173,7 +166,6 @@ function GalleryPage() {
       </main>
 
       <footer className="g-foot label">
-        <div>{count} works</div>
         <div>
           <Link to="/" viewTransition>
             ← Back to portfolio
