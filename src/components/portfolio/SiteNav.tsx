@@ -94,7 +94,7 @@ export function SiteNav({ home = false }: { home?: boolean }) {
           </Link>
         )}
         <ul className="label">
-          <li className="nav-main-link"><Link to="/" activeOptions={{ exact: true }} viewTransition onClick={close}>Portfolio</Link></li>
+          <li className="nav-main-link"><Link to="/" activeOptions={{ exact: true }} viewTransition onClick={close}>Start</Link></li>
           <li className="nav-main-link"><Link to="/projects" activeOptions={{ exact: true }} viewTransition onClick={close}>Projects</Link></li>
           <li className="nav-visual-link">{gallery("Photo & Design")}</li>
           {SECTIONS.slice(0, 2).map((s) => (
@@ -114,7 +114,7 @@ export function SiteNav({ home = false }: { home?: boolean }) {
       </nav>
       <div className={open ? "menu open" : "menu"} id="site-menu" aria-hidden={!open}>
         <div className="menu-pages">
-          <Link to="/" activeOptions={{ exact: true }} viewTransition onClick={close}>Portfolio</Link>
+          <Link to="/" activeOptions={{ exact: true }} viewTransition onClick={close}>Start</Link>
           <Link to="/projects" activeOptions={{ exact: true }} viewTransition onClick={close}>Projects</Link>
           <div className="menu-visual">{gallery("Photo & Design")}</div>
         </div>

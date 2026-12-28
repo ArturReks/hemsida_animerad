@@ -1,5 +1,5 @@
 # Current work
-- [x] Make work-link highlights full-width and stable.
-- [x] Connect the work directory into the CV with quieter scroll motion.
-- [x] Reorganise desktop and phone navigation around the current pages.
-- [x] Check hover, navigation and desktop/phone/reduced-motion layouts.
+- [x] Unify header colour and rename its home link Start.
+- [x] Run final desktop, phone and reduced-motion checks across all pages.
+- [x] Check stories, photo switching, gallery, contact form states and navigation.
+- [x] Review tests and compilation; real email delivery and the custom-domain connection remain unverified.
