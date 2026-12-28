@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 
 const SECTIONS = [
-  { hash: "about", label: "About" },
+  { hash: "about", label: "Profile" },
   { hash: "cv", label: "CV" },
   { hash: "contact", label: "Contact" },
 ];
@@ -80,7 +80,7 @@ export function SiteNav({ home = false }: { home?: boolean }) {
     <>
       {home ? <div className="page-position" role="group" aria-label={`Current section: ${chapter}`}>
         <span className="position-label label">{chapter}</span>
-        <div className="position-dots" aria-hidden="true">{["Cover", "About", "Work", "CV", "Contact"].map((name) => <i key={name} className={chapter === name ? "active" : ""} />)}</div>
+        <div className="position-dots" aria-hidden="true">{["Cover", "Profile", "Work", "CV", "Contact"].map((name) => <i key={name} className={chapter === name ? "active" : ""} />)}</div>
         <span className="position-line" aria-hidden="true" style={{ height: `${position / 10}%` }} />
       </div> : null}
       <nav className={navClass} aria-label="Main">
@@ -94,11 +94,13 @@ export function SiteNav({ home = false }: { home?: boolean }) {
           </Link>
         )}
         <ul className="label">
-          <li><Link to="/projects" viewTransition onClick={close}>Projects</Link></li>
-          {SECTIONS.map((s) => (
+          <li className="nav-main-link"><Link to="/" activeOptions={{ exact: true }} viewTransition onClick={close}>Portfolio</Link></li>
+          <li className="nav-main-link"><Link to="/projects" activeOptions={{ exact: true }} viewTransition onClick={close}>Projects</Link></li>
+          <li className="nav-visual-link">{gallery("Photo & Design")}</li>
+          {SECTIONS.slice(0, 2).map((s) => (
             <li key={s.hash}>{section(s.hash, s.label)}</li>
           ))}
-          <li>{gallery("Photo & Design")}</li>
+          <li className="nav-contact-link">{section("contact", "Get in touch")}</li>
         </ul>
         <button
           type="button"
@@ -111,23 +113,14 @@ export function SiteNav({ home = false }: { home?: boolean }) {
         </button>
       </nav>
       <div className={open ? "menu open" : "menu"} id="site-menu" aria-hidden={!open}>
-        <div><Link to="/projects" viewTransition onClick={close}>Projects</Link></div>
-        {SECTIONS.map((s) => (
-          <div key={s.hash}>
-            {section(
-              s.hash,
-              <>
-                {s.label}
-              </>,
-            )}
-          </div>
-        ))}
-        <div>
-          {gallery(
-            <>
-              Photo &amp; Design
-            </>,
-          )}
+        <div className="menu-pages">
+          <Link to="/" activeOptions={{ exact: true }} viewTransition onClick={close}>Portfolio</Link>
+          <Link to="/projects" activeOptions={{ exact: true }} viewTransition onClick={close}>Projects</Link>
+          <div className="menu-visual">{gallery("Photo & Design")}</div>
+        </div>
+        <div className="menu-personal">
+          {SECTIONS.slice(0, 2).map((s) => <span key={s.hash}>{section(s.hash, s.label)}</span>)}
+          <span>{section("contact", "Get in touch")}</span>
         </div>
       </div>
     </>

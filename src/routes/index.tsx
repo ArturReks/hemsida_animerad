@@ -232,6 +232,10 @@ function Index() {
             <span className="label">Also, on the visual side</span>
             <h2 className="display">Photo <em>&amp; Design.</em></h2><span className="directory-arrow" aria-hidden="true">↗</span>
           </Link>
+          <div className="work-cv-flow" data-p="" aria-hidden="true">
+            <div className="work-cv-dots" />
+            <svg viewBox="0 0 1000 140" preserveAspectRatio="none"><path d="M920 0 C920 70 760 15 630 75 S480 110 480 140" pathLength="1" /></svg>
+          </div>
         </section>
 
         <section id="cv" className="cv" data-p="">
