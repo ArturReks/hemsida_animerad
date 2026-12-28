@@ -166,13 +166,13 @@ function GalleryPage() {
       </div>
       </main>
 
-      <footer className="g-foot label">
+      <div className="g-foot label">
         <div>
           <Link to="/" viewTransition>
             ← Back to portfolio
           </Link>
         </div>
-      </footer>
+      </div>
 
       {lightIndex !== null ? (
         <Lightbox

@@ -301,26 +301,9 @@ function Index() {
           <div className="contact-grid">
             <div className="contact-info" data-rv="up">
               <p>Open to internships, summer jobs, collaborations and good conversations about design and technology.</p>
-              <a href="mailto:rekstadartur@gmail.com" className="contact-link">
-                <span className="label">Email</span>
-                <span>rekstadartur@gmail.com</span>
-              </a>
-              <a href="https://linkedin.com/in/artur-rekstad" className="contact-link" target="_blank" rel="noreferrer">
-                <span className="label">LinkedIn</span>
-                <span>linkedin.com/in/artur-rekstad</span>
-              </a>
-              <a href="tel:+46763038767" className="contact-link">
-                <span className="label">Phone</span>
-                <span>+46 76 303 87 67</span>
-              </a>
             </div>
             <ContactForm />
           </div>
-          <footer className="foot label">
-            <span>© 2026 Artur Rekstad</span>
-            <span>Industrial Design Engineering, Chalmers — Gothenburg, Sweden</span>
-            <a href="#hero">Back to top ↑</a>
-          </footer>
         </section>
       </main>
     </div>

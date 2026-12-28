@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, type CSSProperties } from "react";
+import { useState, type CSSProperties, type PointerEvent } from "react";
 import { FormulaSchematic } from "@/components/portfolio/FormulaSchematic";
 import { Atmosphere, HalftoneEdge, Lines, useSiteMotion } from "@/components/portfolio/Motion";
-import { PROJECT_INDEX, Projects } from "@/components/portfolio/Projects";
+import { Projects } from "@/components/portfolio/Projects";
 import { SiteNav } from "@/components/portfolio/SiteNav";
 
 const TITLE = "Projects — Artur Rekstad";
@@ -25,35 +25,31 @@ const FORMULA_STAGES = [
 function ProjectsPage() {
   const ref = useSiteMotion();
   const [formulaStage, setFormulaStage] = useState(0);
+  const moveCover = (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--cx", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--cy", `${e.clientY - r.top}px`);
+    e.currentTarget.style.setProperty("--mx", `${(e.clientX - r.left) / r.width - 0.5}`);
+    e.currentTarget.style.setProperty("--my", `${(e.clientY - r.top) / r.height - 0.5}`);
+    e.currentTarget.style.setProperty("--active", "1");
+  };
   return <div className="ar projects-page" ref={ref}>
     <Atmosphere /><SiteNav />
     <main>
-        <section id="projects" className="work-intro" data-p="">
+        <section id="projects" className="work-intro" data-p="" onPointerMove={moveCover} onPointerLeave={(e) => e.currentTarget.style.setProperty("--active", "0")}>
           <div className="project-cover-disc dots plx" aria-hidden="true" />
+          <div className="project-cover-response dots" aria-hidden="true" />
           <div className="project-masthead label"><Link to="/" viewTransition>← Portfolio</Link></div>
           <div className="project-opening">
           <Lines
+            as="h1"
             className="display"
-            label="Selected work"
-            lines={[
-              "Selected",
-              <>
-                <em>work</em>
-              </>,
-            ]}
+            label="Projects."
+            lines={[<>Projects<em>.</em></>]}
           />
-          <ol className="work-index">
-            {PROJECT_INDEX.map((p) => (
-              <li key={p.id}>
-                <a href={`#project-${p.id}`}>
-                  <span>{p.name}</span>
-                  <i aria-hidden="true">↘</i>
-                </a>
-              </li>
-            ))}
-            <li><a href="#formula"><span>Chalmers Formula Student</span><i aria-hidden="true">↘</i></a></li>
-          </ol>
           </div>
+          <span className="project-scroll" aria-hidden="true">↓</span>
         </section>
 
         <Projects />
@@ -80,6 +76,6 @@ function ProjectsPage() {
 
 
     </main>
-    <footer className="g-foot label"><Link to="/" hash="contact" viewTransition>Get in touch ↗</Link><Link to="/grafisk" viewTransition>Photo &amp; Design ↗</Link><Link to="/" viewTransition>← Back to portfolio</Link></footer>
+    <div className="g-foot label"><Link to="/grafisk" viewTransition>Photo &amp; Design ↗</Link><Link to="/" viewTransition>← Back to portfolio</Link></div>
   </div>;
 }

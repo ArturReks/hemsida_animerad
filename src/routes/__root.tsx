@@ -130,6 +130,16 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <div className="ar site-footer-shell">
+        <footer className="site-footer" aria-label="Contact information">
+          <div className="footer-contacts">
+            <a href="mailto:rekstadartur@gmail.com">rekstadartur@gmail.com <span aria-hidden="true">↗</span></a>
+            <a href="https://linkedin.com/in/artur-rekstad" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="tel:+46763038767">+46 76 303 87 67 <span aria-hidden="true">↗</span></a>
+          </div>
+          <div className="footer-meta label"><span>© 2026 Artur Rekstad · Gothenburg, Sweden</span><a href="#" aria-label="Back to top">↑</a></div>
+        </footer>
+      </div>
     </QueryClientProvider>
   );
 }
