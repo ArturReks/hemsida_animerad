@@ -294,6 +294,7 @@ body { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.5; ove
 /* second beat: the statement */
 .ar .cover-band { background: var(--night); color: var(--haze); position: relative; z-index: 5; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2vw; row-gap: 2rem; align-items: end; padding: clamp(4rem, 8vw, 9rem) var(--pad) 200px; }
 .ar .cover-say { grid-column: 1 / 8; font-size: clamp(2.8rem, 7.4vw, 9.5rem); line-height: 0.9; font-weight: 300; letter-spacing: -0.035em; margin: 0; }
+.ar .cover-say .ln { padding-top: 0.18em; margin-top: -0.18em; }
 .ar .cover-say em { color: var(--coral); }
 .ar .cover-intro { grid-column: 8 / 13; }
 .ar .cover-sub { font-size: clamp(1.05rem, 1.35vw, 1.45rem); line-height: 1.4; margin: 0; }
