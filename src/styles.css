@@ -409,9 +409,9 @@ body { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.5; ove
 .ar .feat.wide .feat-note { grid-column: 8 / 13; }
 .ar .feat.wide .feat-media { grid-column: 1 / -1; margin: 0 calc(var(--pad) * -1); }
 .ar .feat.wide.carrier .feat-grid { align-items: center; }
-.ar .feat.wide.carrier .feat-head { grid-column: 1 / 7; display: block; }
+.ar .feat.wide.carrier .feat-head { grid-column: 1 / 6; display: block; }
 .ar .feat.wide.carrier .feat-title { font-size: clamp(3rem, 6vw, 7.5rem); }
-.ar .feat.wide.carrier .feat-media { grid-column: 8 / 13; margin: 0; width: 100%; max-width: 600px; justify-self: end; }
+.ar .feat.wide.carrier .feat-media { grid-column: 6 / 13; margin: 0; width: 100%; max-width: 1080px; justify-self: end; }
 .ar .feat.wide.carrier .feat-note { max-width: 30ch; }
 /* variant: object on black */
 .ar .feat.object .feat-media { grid-column: 5 / 13; grid-row: 1; margin-top: -4vw; }
@@ -476,7 +476,7 @@ body { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.5; ove
 @media (max-width: 800px) {
   .ar .feat.wide.carrier .feat-head, .ar .feat.wide.carrier .feat-media { grid-column: 1 / -1; }
   .ar .feat.wide.carrier .feat-title { font-size: clamp(3rem, 10vw, 5rem); }
-  .ar .feat.wide.carrier .feat-media { max-width: 460px; justify-self: center; }
+  .ar .feat.wide.carrier .feat-media { max-width: 560px; justify-self: center; }
 }
 
 /* ---- Formula Student: interactive engineering spread ---- */
