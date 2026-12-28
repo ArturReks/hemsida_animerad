@@ -157,11 +157,11 @@ export function Lines({
 /** Halftone dot gradient along the bottom of a section, dissolving into the next section's colour. */
 export function HalftoneEdge({ to }: { to: string }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const rows = 9;
-  const cell = 14;
+  const rows = 12;
+  const cell = 15;
   const circles: ReactNode[] = [];
   for (let r = 0; r < rows; r++) {
-    const radius = 1.2 + ((r + 1) / rows) * 9;
+    const radius = 0.6 + ((r + 1) / rows) * 11;
     const cy = r * cell + cell / 2;
     if (r % 2 === 0) {
       circles.push(<circle key={r} cx={cell / 2} cy={cy} r={radius} />);
@@ -172,6 +172,7 @@ export function HalftoneEdge({ to }: { to: string }) {
   return (
     <svg
       className="ht-edge"
+      data-p=""
       aria-hidden="true"
       style={{ color: to }}
     >

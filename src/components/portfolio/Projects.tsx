@@ -340,7 +340,7 @@ export function Projects() {
     <>
       {PROJECTS.map((p, i) => {
         const isOpen = open[p.id] === true;
-        const style = { "--bg": p.bg, "--fg": p.fg, "--ac": p.ac } as CSSProperties;
+        const style = { "--bg": p.bg, "--fg": p.fg, "--ac": p.ac, "--next": p.next } as CSSProperties;
         const cls = ["feat", p.layout, p.rev ? "rev" : "", i % 2 === 1 ? "num-left" : ""].filter(Boolean).join(" ");
         const storyId = `story-${p.id}`;
         return (
@@ -384,17 +384,18 @@ export function Projects() {
               <div className="feat-actions">
                 <button
                   type="button"
-                  className="btn feat-toggle"
+                  className="project-action feat-toggle"
                   aria-expanded={isOpen}
                   aria-controls={storyId}
                   aria-label={`${isOpen ? "Close" : "Read"} the story: ${p.name}`}
                   onClick={() => setOpen((o) => ({ ...o, [p.id]: !isOpen }))}
                 >
-                  {isOpen ? "Close the story" : "Read the story"} <i aria-hidden="true">+</i>
+                  <span className="action-index" aria-hidden="true">{String(i + 1).padStart(2, "0")} /</span>
+                  <span>{isOpen ? "Close the story" : "Read the story"}</span> <i aria-hidden="true">+</i>
                 </button>
                 {p.id === "mecenat" ? (
-                  <button type="button" className="btn" onClick={() => setModal("mecenat")}>
-                    View presentation slides →
+                  <button type="button" className="project-action presentation-action" aria-label="View presentation slides →" onClick={() => setModal("mecenat")}>
+                    <span className="action-index" aria-hidden="true">08 /</span><span>View presentation slides</span><i aria-hidden="true">↗</i>
                   </button>
                 ) : null}
               </div>

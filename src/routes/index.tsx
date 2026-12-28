@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { CSSProperties, PointerEvent } from "react";
 
-import { portrait, teaserImages } from "@/assets/media";
+import { teaserImages } from "@/assets/media";
 import { ContactForm } from "@/components/portfolio/ContactForm";
 import { Atmosphere, Duo, HalftoneEdge, Lines, useSiteMotion } from "@/components/portfolio/Motion";
 import { PROJECT_INDEX, Projects } from "@/components/portfolio/Projects";
@@ -24,7 +24,6 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel: "canonical", href: "https://arturrekstad.se/" },
-      { rel: "preload", as: "image", href: portrait.cutout, type: "image/webp" },
     ],
   }),
   component: Index,
@@ -36,8 +35,6 @@ const SKILLS: { k: string; items: string[] }[] = [
   { k: "Analysis & making", items: ["ANSYS · FEA/FEM", "Topology optimisation", "Physical testing", "Composite layup, bagging & curing", "Jig & mould making", "SLS & FDM 3D printing"] },
   { k: "Code & languages", items: ["Python", "Swedish — native", "English — fluent"] },
 ];
-
-const BAND = ["User research", "Usability", "Ergonomics", "Product semiotics", "CAD", "Prototyping", "Composites", "3D printing"];
 
 type CvItem = { when: string; what: string; where?: string; points?: string[] };
 const CV: { k: string; title: string; items: CvItem[] }[] = [
@@ -138,9 +135,9 @@ function Index() {
       <SiteNav home />
 
       <main>
-        <section id="hero" className="cover" style={{ "--cut": `url(${portrait.cutout})` } as CSSProperties}>
+        <section id="hero" className="cover" data-p="">
           <h1 className="sr-only">Artur Rekstad — industrial design engineer and product designer</h1>
-          <div className="cover-poster" data-p="" onPointerMove={onCoverMove}>
+          <div className="cover-poster" onPointerMove={onCoverMove}>
             <div className="cover-meta label">
               <span>Portfolio — 2026</span>
               <span className="dim">Industrial Design Engineering · Chalmers University of Technology</span>
@@ -156,18 +153,6 @@ function Index() {
             <span className="cn cn1 display" aria-hidden="true">
               <span>Artur</span>
             </span>
-            <div className="cover-stage">
-              <div className="cover-fig">
-                <span className="cover-ht dots" aria-hidden="true" />
-                <img
-                  src={portrait.cutout}
-                  alt="Portrait of Artur Rekstad"
-                  width={portrait.cutoutWidth}
-                  height={portrait.cutoutHeight}
-                  fetchPriority="high"
-                />
-              </div>
-            </div>
             <ul className="cover-toc label" aria-label="In this portfolio">
               <li className="dim">In this issue</li>
               {PROJECT_INDEX.slice(0, 3).map((p, i) => (
@@ -188,9 +173,12 @@ function Index() {
             <span className="cn cn2 display" aria-hidden="true">
               <span>Rekstad</span>
             </span>
+            <a href="#introduction" className="cover-enter label"><span>Enter the portfolio</span><span aria-hidden="true">↓</span></a>
+            <span className="cover-end label" aria-hidden="true">Beyond the cover / Design in practice</span>
           </div>
+        </section>
 
-          <div className="cover-band">
+          <section id="introduction" className="cover-band" data-p="">
             <Lines
               as="p"
               className="cover-say"
@@ -217,9 +205,7 @@ function Index() {
                 </a>
               </div>
             </div>
-          </div>
-          <HalftoneEdge to="var(--haze)" />
-        </section>
+          </section>
 
         <section id="about" className="about" data-p="">
           <div className="about-grid">
@@ -259,17 +245,6 @@ function Index() {
                 </p>
               </div>
             </div>
-            <div className="about-pics">
-              <Duo
-                src={portrait.full}
-                alt="Artur Rekstad sitting by an open window in warm evening light"
-                className="about-img1 plx"
-                reveal="clip"
-                width={1920}
-                height={1282}
-              />
-              <p className="about-cap label dim">Fig. 01 — Artur, by the window</p>
-            </div>
           </div>
 
           <div className="skills">
@@ -287,18 +262,8 @@ function Index() {
               </div>
             ))}
           </div>
+          <HalftoneEdge to="var(--ink)" />
         </section>
-
-        <div className="band tilt" data-p="" aria-hidden="true">
-          <div className="band-track display">
-            {[...BAND, ...BAND].map((b, i) => (
-              <span key={i} style={{ display: "contents" }}>
-                <span className={i % 2 ? "stroke" : ""}>{b}</span>
-                <i>●</i>
-              </span>
-            ))}
-          </div>
-        </div>
 
         <section id="projects" className="work-intro" data-p="">
           <div className="label dim" style={{ marginBottom: "2rem", display: "flex", gap: "1.5rem" }}>
