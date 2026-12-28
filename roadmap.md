@@ -1,4 +1,4 @@
 # Current work
-- [x] Blend main-page boundaries with scroll-driven halftone transitions.
-- [x] Extend restrained scroll motion across profile, work links and contact; preserve the CV and reduced-motion access.
-- [x] Verify forward/reverse scrolling, navigation and desktop/phone layouts.
+- [x] Simplify cover navigation and elevate Projects above the visual archive.
+- [x] Add a staggered profile-heading reveal while keeping anchor navigation and reduced motion readable.
+- [x] Check desktop and phone appearance, project links and heading animation.

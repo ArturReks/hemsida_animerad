@@ -157,10 +157,10 @@ function Index() {
               <span>Artur</span>
             </span>
             <ul className="cover-toc label" aria-label="In this portfolio">
-              <li><a href="#about"><span className="dim">01</span><span>Profile &amp; skills</span></a></li>
-              <li><Link to="/projects" viewTransition><span className="dim">02</span><span>Selected work ↗</span></Link></li>
-              <li><a href="#cv"><span className="dim">03</span><span>Career &amp; education</span></a></li>
-              <li><a href="#contact"><span className="dim">04</span><span>Contact</span></a></li>
+              <li className="cover-project-link"><Link to="/projects" viewTransition>Explore projects <span aria-hidden="true">↗</span></Link></li>
+              <li><a href="#about">Profile &amp; skills</a></li>
+              <li><a href="#cv">Career &amp; education</a></li>
+              <li><a href="#contact">Contact</a></li>
             </ul>
             <span className="cn cn2 display" aria-hidden="true">
               <span>Rekstad</span>
@@ -230,14 +230,14 @@ function Index() {
         </section>
 
         <section id="work" className="home-directory" data-p="" aria-label="Explore my work">
-          <div className="label"><span>02 / Work</span><span>Two ways into the portfolio</span></div>
-          <Link to="/projects" viewTransition className="directory-link" data-p="" data-cursor="Explore">
-            <span className="label">01 / Product design &amp; engineering</span>
+          <div className="label"><span>02 / Work</span><span>Product design &amp; engineering</span></div>
+          <Link to="/projects" viewTransition className="directory-link directory-primary" data-p="" data-cursor="Explore">
+            <span className="label">Explore the projects</span>
             <h2 className="display">Selected <em>work.</em></h2><span className="directory-arrow" aria-hidden="true">↗</span>
             <p>Seven project stories &amp; Chalmers Formula Student</p>
           </Link>
-          <Link to="/grafisk" viewTransition className="directory-link" data-p="" data-cursor="Explore">
-            <span className="label">02 / Visual archive</span>
+          <Link to="/grafisk" viewTransition className="directory-link directory-secondary" data-p="" data-cursor="Explore">
+            <span className="label">Also, on the visual side</span>
             <h2 className="display">Photo <em>&amp; Design.</em></h2><span className="directory-arrow" aria-hidden="true">↗</span>
             <p>Photography, posters &amp; art direction</p>
           </Link>
