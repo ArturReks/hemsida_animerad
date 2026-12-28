@@ -174,10 +174,6 @@ function Index() {
           <div className="profile-halftone dots plx" aria-hidden="true" />
           <div className="about-grid">
             <div className="about-text">
-              <div className="about-tag label">
-                <span>01</span>
-                <span>Profile</span>
-              </div>
               <Lines
                 className="about-h display"
                 label="Hi, I'm Artur."
@@ -216,7 +212,6 @@ function Index() {
               <div className="skill" key={s.k} data-rv="up" style={{ "--d": `${i * 0.08}s` } as CSSProperties}>
                 <div className="skill-k label">
                   <span>{s.k}</span>
-                  <span className="dim">S/0{i + 1}</span>
                 </div>
                 <ul>
                   {s.items.map((it) => (
@@ -230,7 +225,6 @@ function Index() {
         </section>
 
         <section id="work" className="home-directory" data-p="" aria-label="Explore my work">
-          <div className="label"><span>02 / Work</span><span>Product design &amp; engineering</span></div>
           <Link to="/projects" viewTransition className="directory-link directory-primary" data-p="" data-cursor="Explore">
             <span className="label">Explore the projects</span>
             <h2 className="display">Selected <em>work.</em></h2><span className="directory-arrow" aria-hidden="true">↗</span>
@@ -245,10 +239,6 @@ function Index() {
 
         <section id="cv" className="cv" data-p="">
           <div className="cv-orb dots plx" aria-hidden="true" />
-          <div className="label dim" style={{ marginBottom: "2rem", display: "flex", gap: "1.5rem" }}>
-            <span>03</span>
-            <span>Curriculum vitae</span>
-          </div>
           <Lines
             className="cv-h display"
             label="The CV"
@@ -290,7 +280,6 @@ function Index() {
           <div className="cv-block">
             <div className="rule" data-rv="rule" />
             <div className="cv-k">
-              <span className="label">E</span>
               <b>Courses</b>
             </div>
             <div className="cv-items cv-tags" data-rv="up">
@@ -304,10 +293,6 @@ function Index() {
 
         <section id="contact" className="contact" data-p="">
           <div className="contact-halftone dots plx" aria-hidden="true" />
-          <div className="label" style={{ marginBottom: "2rem", display: "flex", gap: "1.5rem" }}>
-            <span>04</span>
-            <span>Contact</span>
-          </div>
           <Lines
             className="contact-h display"
             label="Let's talk design."

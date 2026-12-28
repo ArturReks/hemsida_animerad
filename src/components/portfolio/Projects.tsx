@@ -344,9 +344,6 @@ export function Projects() {
             <div className="feat-grid">
               <header className="feat-head">
                 <div className="feat-kick label" data-rv="up">
-                  <span>
-                    {String(i + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")}
-                  </span>
                   <span>{p.tag}</span>
                   {p.chip ? <span className="chip">{p.chip}</span> : null}
                 </div>
@@ -382,12 +379,11 @@ export function Projects() {
                   aria-label={`${isOpen ? "Close" : "Read"} the story: ${p.name}`}
                   onClick={() => setOpen((o) => ({ ...o, [p.id]: !isOpen }))}
                 >
-                  <span className="action-index" aria-hidden="true">{String(i + 1).padStart(2, "0")} /</span>
                   <span>{isOpen ? "Close the story" : "Read the story"}</span> <i aria-hidden="true">+</i>
                 </button>
                 {p.id === "mecenat" ? (
                   <button type="button" className="project-action presentation-action" aria-label="View presentation slides →" onClick={() => setModal("mecenat")}>
-                    <span className="action-index" aria-hidden="true">08 /</span><span>View presentation slides</span><i aria-hidden="true">↗</i>
+                    <span>View presentation slides</span><i aria-hidden="true">↗</i>
                   </button>
                 ) : null}
               </div>

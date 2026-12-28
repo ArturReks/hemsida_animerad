@@ -31,10 +31,6 @@ function ProjectsPage() {
         <section id="projects" className="work-intro" data-p="">
           <div className="project-cover-disc dots plx" aria-hidden="true" />
           <div className="project-masthead label"><Link to="/" viewTransition>← Portfolio</Link><Link to="/grafisk" viewTransition>Photo &amp; Design ↗</Link></div>
-          <div className="label dim" style={{ marginBottom: "2rem", display: "flex", gap: "1.5rem" }}>
-            <span>02</span>
-            <span>Selected work</span>
-          </div>
           <Lines
             className="display"
             label="Selected work, seven projects"
@@ -42,7 +38,6 @@ function ProjectsPage() {
               "Selected",
               <>
                 <em>work</em>
-                <sup>(07)</sup>
               </>,
             ]}
           />
@@ -50,28 +45,28 @@ function ProjectsPage() {
             Seven projects from Chalmers — a thesis, course work and team projects. Each one opens up into the
             brief, the problem and how we got to the result.
           </p>
-          <ol className="work-index label">
-            {PROJECT_INDEX.map((p, i) => (
+          <ol className="work-index">
+            {PROJECT_INDEX.map((p) => (
               <li key={p.id}>
                 <a href={`#project-${p.id}`}>
-                  <span className="dim">{String(i + 1).padStart(2, "0")}</span>
                   <span>{p.name}</span>
+                  <i aria-hidden="true">↘</i>
                 </a>
               </li>
             ))}
-            <li><a href="#formula"><span className="dim">08</span><span>Chalmers Formula Student</span></a></li>
+            <li><a href="#formula"><span>Chalmers Formula Student</span><i aria-hidden="true">↘</i></a></li>
           </ol>
         </section>
 
         <Projects />
 
         <section id="formula" className="formula" data-p="" aria-label="Formula Student">
-          <div className="formula-kicker label"><span>03 / Engineering in practice</span><span>Course project · September 2026 — Present</span></div>
+          <div className="formula-kicker label"><span>Engineering in practice</span><span>Course project · September 2026 — Present</span></div>
           <Lines className="formula-title display" label="Chalmers Formula Student" lines={["Chalmers", <em key="formula">Formula</em>, "Student"]} />
           <p className="formula-lead">Designing, simulating and making — as part of the Chalmers Formula Student team.</p>
           <div className="formula-workflow">
             <div className="formula-selector" role="group" aria-label="Explore Formula Student work">
-              {FORMULA_STAGES.map((stage, i) => <button type="button" key={stage.name} aria-pressed={formulaStage === i} aria-controls={`formula-stage-${i}`} onClick={() => setFormulaStage(i)}><span className="label">0{i + 1}</span><span>{stage.name}</span><i aria-hidden="true">↗</i></button>)}
+              {FORMULA_STAGES.map((stage, i) => <button type="button" key={stage.name} aria-pressed={formulaStage === i} aria-controls={`formula-stage-${i}`} onClick={() => setFormulaStage(i)}><span>{stage.name}</span><i aria-hidden="true">↗</i></button>)}
             </div>
             <div className={`formula-panels stage-${formulaStage}`} aria-label={`${FORMULA_STAGES[formulaStage]?.name} schematic`} role="img" style={{ "--layer": formulaStage } as CSSProperties}>
               <i /><i /><i />

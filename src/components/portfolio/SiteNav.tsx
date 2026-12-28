@@ -111,13 +111,12 @@ export function SiteNav({ home = false }: { home?: boolean }) {
         </button>
       </nav>
       <div className={open ? "menu open" : "menu"} id="site-menu" aria-hidden={!open}>
-        <div><Link to="/projects" viewTransition onClick={close}><span className="label">01</span>Projects</Link></div>
-        {SECTIONS.map((s, i) => (
+        <div><Link to="/projects" viewTransition onClick={close}>Projects</Link></div>
+        {SECTIONS.map((s) => (
           <div key={s.hash}>
             {section(
               s.hash,
               <>
-                <span className="label">0{i + 2}</span>
                 {s.label}
               </>,
             )}
@@ -126,7 +125,6 @@ export function SiteNav({ home = false }: { home?: boolean }) {
         <div>
           {gallery(
             <>
-              <span className="label">05</span>
               Photo &amp; Design
             </>,
           )}
