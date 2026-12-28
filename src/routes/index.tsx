@@ -320,7 +320,20 @@ function Index() {
             <div className="formula-selector" role="group" aria-label="Explore Formula Student work">
               {FORMULA_STAGES.map((stage, i) => <button type="button" key={stage.name} aria-pressed={formulaStage === i} aria-controls={`formula-stage-${i}`} onClick={() => setFormulaStage(i)}><span className="label">0{i + 1}</span><span>{stage.name}</span><i aria-hidden="true">↗</i></button>)}
             </div>
-            <div className="formula-panels" aria-hidden="true" style={{ "--layer": formulaStage } as CSSProperties}><i /><i /><i /><span className="label">Composite layers / schematic</span></div>
+            <div className={`formula-panels stage-${formulaStage}`} aria-label={`${FORMULA_STAGES[formulaStage]?.name} schematic`} role="img" style={{ "--layer": formulaStage } as CSSProperties}>
+              <i /><i /><i />
+              <svg className="formula-analysis" viewBox="0 0 500 320" aria-hidden="true">
+                <g className="analysis-grid" fill="none"><path d="M65 65H390V250H65Z M65 110H390 M65 155H390 M65 200H390 M120 65V250 M175 65V250 M230 65V250 M285 65V250 M340 65V250" /></g>
+                <g className="analysis-stress" fill="none"><ellipse cx="250" cy="155" rx="125" ry="65"/><ellipse cx="250" cy="155" rx="85" ry="43"/><ellipse cx="250" cy="155" rx="40" ry="20"/></g>
+                <g fill="none"><path d="M410 65V250 M400 65H420 M400 250H420 M250 20V55 M242 45L250 55L258 45" /></g>
+                <text x="65" y="290">Fibre orientation / core thickness</text><text x="285" y="35">Applied load ↓</text>
+              </svg>
+              <svg className="formula-test" viewBox="0 0 500 320" aria-hidden="true">
+                <g fill="none"><path d="M75 250V45H345V250 M60 250H360 M75 70H345 M210 70V105"/><path className="press-ram" d="M180 105H240V150H180Z M210 150V175 M202 165L210 175L218 165"/><path d="M115 200H305 M130 200L120 220H140Z M290 200L280 220H300Z"/><path className="test-panel" d="M120 190Q210 220 300 190"/><path d="M365 120H410V220H475 M410 175L430 168L450 145L475 130"/></g>
+                <text x="100" y="285">Hydraulic press / panel test</text><text x="365" y="105">Compare</text><text x="365" y="245">Simulation</text>
+              </svg>
+              <span className="label">{formulaStage === 0 ? "Composite layers" : formulaStage === 1 ? "Composite analysis" : "Physical panel testing"} / illustrative schematic</span>
+            </div>
             <div className="formula-detail">
               {FORMULA_STAGES.map((stage, i) => <div key={stage.name} id={`formula-stage-${i}`} hidden={formulaStage !== i}><h3>{stage.title}</h3><p>{stage.text}</p><p className="formula-responsibility">{stage.detail}</p></div>)}
             </div>
@@ -328,7 +341,7 @@ function Index() {
           <HalftoneEdge to="var(--ultra)" />
         </section>
 
-        <Link to="/grafisk" viewTransition className="teaser" data-p="" data-cursor="Open" aria-label="04 — Photo & Design. Open the archive">
+        <Link to="/grafisk" viewTransition className="teaser" id="visual-work" data-p="" data-cursor="Open" aria-label="04 — Photo & Design. Open the archive">
           <div className="teaser-head">
             <Lines
               className="display"

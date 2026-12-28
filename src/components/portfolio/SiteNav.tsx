@@ -12,6 +12,30 @@ const SECTIONS = [
 /** `home` renders in-page anchors; other pages link back to the home page sections. */
 export function SiteNav({ home = false }: { home?: boolean }) {
   const [open, setOpen] = useState(false);
+  const [position, setPosition] = useState(0);
+  const [chapter, setChapter] = useState("Cover");
+
+  useEffect(() => {
+    if (!home) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      setPosition(distance > 0 ? Math.round(window.scrollY / distance * 1000) : 0);
+      const chapters = [{ hash: "hero", label: "Cover" }, { hash: "introduction", label: "Introduction" }, ...SECTIONS.slice(0, 2), { hash: "formula", label: "Formula Student" }, { hash: "visual-work", label: "Photo & Design" }, ...SECTIONS.slice(3)];
+      let current = "Cover";
+      for (const section of chapters) {
+        if ((document.getElementById(section.hash)?.getBoundingClientRect().top ?? Infinity) <= window.innerHeight * 0.4) current = section.label;
+      }
+      setChapter(current);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    window.addEventListener("scroll", schedule, { passive: true });
+    return () => { observer.disconnect(); window.removeEventListener("scroll", schedule); if (frame) cancelAnimationFrame(frame); };
+  }, [home]);
 
   useEffect(() => {
     if (!open) return;
@@ -56,6 +80,14 @@ export function SiteNav({ home = false }: { home?: boolean }) {
 
   return (
     <>
+      {home ? <div className="page-position">
+        <div className="label"><span>{chapter}</span><span>{Math.round(position / 10)}%</span></div>
+        <input type="range" min="0" max="1000" value={position} aria-label="Page position" aria-valuetext={`${chapter}, ${Math.round(position / 10)} percent`} onChange={(e) => {
+          const next = Number(e.currentTarget.value);
+          setPosition(next);
+          window.scrollTo({ top: next / 1000 * (document.documentElement.scrollHeight - window.innerHeight), behavior: "instant" });
+        }} />
+      </div> : null}
       <nav className={navClass} aria-label="Main">
         {home ? (
           <a href="#hero" className="nav-logo">

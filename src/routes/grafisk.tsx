@@ -140,6 +140,7 @@ function GalleryPage() {
             <button
               type="button"
               className={`g-item ${img.category === "grafisk" ? "g-graphic" : "g-photo"}`}
+              style={{ "--plate": `'${String(i + 1).padStart(2, "0")}'` } as CSSProperties}
               key={`${filter}-${img.thumb}`}
               aria-label={`Open ${tag}`}
               data-cursor="View"
