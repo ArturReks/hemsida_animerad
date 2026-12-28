@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Site styles are the original site's CSS ported into `src/styles.css`, scoped under the `.ar` wrapper class; keep new portfolio styles there so the pages stay visually identical to the source.
+- Images and video live on the Lovable CDN as `.asset.json` pointers under `src/assets/`, exported through `src/assets/media.ts`; add new media there rather than committing binaries.
+- The contact form posts from the browser to Web3Forms (kept from the original site) with its public browser key; keep that provider unless the user asks to change it.

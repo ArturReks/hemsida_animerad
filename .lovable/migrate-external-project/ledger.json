@@ -1,0 +1,107 @@
+[
+  {
+    "capability": "code",
+    "source": "Static site: index.html (portfolio) and grafisk.html (photo & design gallery), inline CSS and JS",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "schema",
+    "source": "none detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "records",
+    "source": "none detected (content is hard-coded in the pages)",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "auth identities",
+    "source": "none detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "authorization",
+    "source": "none detected (fully public site)",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "images/ (47 files; photo11.JPG is a byte-identical duplicate of photo11.jpg) and videos/hero-bg.webm; hero-bg.mp4 referenced but absent",
+    "outcome": "migrate (web-optimised copies on the Lovable CDN; MP4 fallback and poster frame generated from the WebM)",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "external providers: contact form",
+    "source": "Web3Forms (api.web3forms.com/submit) called from the browser with a public access key",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Owner sends one real test message through the form and confirms it arrives; request and response handling verified against a stubbed endpoint"
+  },
+  {
+    "capability": "external providers: fonts",
+    "source": "Google Fonts (Bebas Neue, Inter, IBM Plex Mono)",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "public endpoints",
+    "source": "/, /index.html, /grafisk.html",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "callbacks",
+    "source": "none detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "webhooks",
+    "source": "none detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "schedules",
+    "source": "none detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "secrets",
+    "source": "none (the Web3Forms access key is a public browser key)",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "cutover",
+    "source": "CNAME: arturrekstad.se on GitHub Pages; canonical https://arturrekstad.se/",
+    "outcome": "pending",
+    "status": "pending",
+    "next_action": "After publishing, connect arturrekstad.se to this project and remove it from GitHub Pages"
+  },
+  {
+    "capability": "verification",
+    "source": "Browser run: accordion, sliders, three modals, gallery filters, lightbox, form success/error, redirects",
+    "outcome": "done",
+    "status": "verified",
+    "next_action": null
+  }
+]

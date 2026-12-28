@@ -1,0 +1,52 @@
+import { useState, type CSSProperties } from "react";
+
+type SliderProps = {
+  slides: string[];
+  label: string;
+  /** Show images uncropped and in colour (presentation slides). */
+  plain?: boolean;
+  slideStyle?: CSSProperties;
+  style?: CSSProperties;
+  onSlideClick?: (index: number) => void;
+};
+
+export function Slider({ slides, label, plain, slideStyle, style, onSlideClick }: SliderProps) {
+  const [index, setIndex] = useState(0);
+  const total = slides.length;
+  const move = (dir: number) => setIndex((i) => (i + dir + total) % total);
+
+  return (
+    <div className={plain ? "slider plain" : "slider"} style={style} role="group" aria-label={label}>
+      <div className="slider-track" style={{ transform: `translateX(-${index * 100}%)` }}>
+        {slides.map((src, i) =>
+          onSlideClick ? (
+            <button
+              type="button"
+              key={src}
+              className="slide"
+              style={{ cursor: "zoom-in", ...slideStyle }}
+              aria-label={`Enlarge ${label} image ${i + 1}`}
+              tabIndex={i === index ? 0 : -1}
+              onClick={() => onSlideClick(i)}
+            >
+              <img src={src} alt="" loading="lazy" />
+            </button>
+          ) : (
+            <div className="slide" key={src} style={slideStyle}>
+              <img src={src} alt={`${label} ${i + 1}`} loading="lazy" />
+            </div>
+          ),
+        )}
+      </div>
+      <button type="button" className="slider-btn prev" aria-label="Previous image" onClick={() => move(-1)}>
+        ←
+      </button>
+      <button type="button" className="slider-btn next" aria-label="Next image" onClick={() => move(1)}>
+        →
+      </button>
+      <div className="slider-counter" aria-live="polite">
+        {index + 1} / {total}
+      </div>
+    </div>
+  );
+}
