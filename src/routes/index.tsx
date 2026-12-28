@@ -234,7 +234,9 @@ function Index() {
           </Link>
           <div className="work-cv-flow" data-p="" aria-hidden="true">
             <div className="work-cv-dots" />
-            <svg viewBox="0 0 1000 140" preserveAspectRatio="none"><path d="M920 0 C920 70 760 15 630 75 S480 110 480 140" pathLength="1" /></svg>
+            <svg className="work-cv-thread" viewBox="0 0 1000 200" preserveAspectRatio="none">
+              <path d="M1000 20 C862 20 792 92 640 106 C486 120 352 88 232 124 C152 148 96 170 0 188" />
+            </svg>
           </div>
         </section>
 

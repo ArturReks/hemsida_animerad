@@ -730,10 +730,11 @@ body { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.5; ove
 .ar.home-page .directory-secondary { padding-left: 12vw; padding-top: 2rem; }
 .ar.home-page .home-directory { padding-bottom: 0; }
 .ar.home-page .cv { padding-top: 1.5rem; }
-.ar .work-cv-flow { position: relative; height: clamp(90px, 10vw, 160px); margin: 0 calc(var(--pad) * -1); pointer-events: none; overflow: hidden; }
-.ar .work-cv-dots { position: absolute; inset: -30% 0; background: radial-gradient(circle, var(--haze) 1.8px, transparent 2px) 0 0 / 12px 12px; mask-image: radial-gradient(ellipse at 85% 25%, var(--ink), transparent 65%); opacity: 0.13; transform: translateY(calc((var(--p) - 0.5) * 45px)); }
-.ar .work-cv-flow svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ar .work-cv-flow path { fill: none; stroke: var(--acid); stroke-width: 1; opacity: 0.4; vector-effect: non-scaling-stroke; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--p)); }
+.ar .work-cv-flow { position: relative; height: clamp(150px, 15vw, 260px); margin: 0 calc(var(--pad) * -1); pointer-events: none; overflow: hidden; }
+.ar .work-cv-dots { position: absolute; inset: -25% 0; background: radial-gradient(circle, var(--haze) 1.8px, transparent 2px) 0 0 / 12px 12px; mask-image: linear-gradient(to bottom left, rgba(0,0,0,0.85), rgba(0,0,0,0.35) 48%, transparent 82%); opacity: 0.15; transform: translateY(calc((var(--p, 0) - 0.5) * 45px)); }
+/* One unbroken thread, drawn in from the right as the directory gives way to the CV. */
+.ar .work-cv-thread { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(to left, #000 calc(var(--p, 0) * 165% - 32%), transparent calc(var(--p, 0) * 165% - 14%)); mask-image: linear-gradient(to left, #000 calc(var(--p, 0) * 165% - 32%), transparent calc(var(--p, 0) * 165% - 14%)); }
+.ar .work-cv-thread path { fill: none; stroke: var(--acid); stroke-width: 2; opacity: 0.7; vector-effect: non-scaling-stroke; }
 .ar .nav ul { align-items: center; gap: clamp(1rem, 2vw, 2rem); }
 .ar .nav ul .nav-main-link { font-size: 0.85rem; letter-spacing: 0.02em; }
 .ar .nav ul .nav-visual-link { margin-right: clamp(1rem, 3vw, 4rem); }
@@ -763,7 +764,7 @@ body { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.5; ove
   .ar .directory-link, .ar .directory-link::before, .ar .directory-arrow { transition: none; translate: none; }
   .ar .directory-link::after { transition: none; }
   .ar .work-cv-dots { transform: none; }
-  .ar .work-cv-flow path { stroke-dashoffset: 0; }
+  .ar .work-cv-thread { -webkit-mask-image: none; mask-image: none; }
 }
 .ar.site-footer-shell { background: var(--ink); color: var(--haze); }
 .ar .site-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem 2rem; padding: 1rem var(--pad); }
