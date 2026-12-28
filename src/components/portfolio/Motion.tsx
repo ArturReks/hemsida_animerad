@@ -217,6 +217,16 @@ export function HalftoneEdge({ to }: { to: string }) {
   );
 }
 
+/** An overlapping colour seam; its print field follows the existing scroll clock. */
+export function HomeSeam({ to }: { to: string }) {
+  return (
+    <div className="home-seam" data-p="" style={{ "--seam-to": to } as CSSProperties} aria-hidden="true">
+      <div className="seam-tide" />
+      <HalftoneEdge to={to} />
+    </div>
+  );
+}
+
 type DuoProps = {
   src: string;
   alt: string;

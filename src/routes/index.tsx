@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { type CSSProperties, type PointerEvent } from "react";
 
 import { ContactForm } from "@/components/portfolio/ContactForm";
-import { Atmosphere, HalftoneEdge, Lines, useSiteMotion } from "@/components/portfolio/Motion";
+import { Atmosphere, HomeSeam, Lines, useSiteMotion } from "@/components/portfolio/Motion";
 import { SiteNav } from "@/components/portfolio/SiteNav";
 
 const TITLE = "Artur Rekstad — Industrial Design Engineer & Product Designer";
@@ -167,6 +167,7 @@ function Index() {
             </span>
             <a href="#about" className="cover-enter label" aria-label="Scroll to profile"><span aria-hidden="true">↓</span></a>
           </div>
+          <HomeSeam to="var(--haze)" />
         </section>
 
         <section id="about" className="about" data-p="" aria-label="Profile">
@@ -225,17 +226,17 @@ function Index() {
               </div>
             ))}
           </div>
-          <HalftoneEdge to="var(--ink)" />
+          <HomeSeam to="var(--ink)" />
         </section>
 
-        <section id="work" className="home-directory" aria-label="Explore my work">
+        <section id="work" className="home-directory" data-p="" aria-label="Explore my work">
           <div className="label"><span>02 / Work</span><span>Two ways into the portfolio</span></div>
-          <Link to="/projects" viewTransition className="directory-link" data-cursor="Explore">
+          <Link to="/projects" viewTransition className="directory-link" data-p="" data-cursor="Explore">
             <span className="label">01 / Product design &amp; engineering</span>
             <h2 className="display">Selected <em>work.</em></h2><span className="directory-arrow" aria-hidden="true">↗</span>
             <p>Seven project stories &amp; Chalmers Formula Student</p>
           </Link>
-          <Link to="/grafisk" viewTransition className="directory-link" data-cursor="Explore">
+          <Link to="/grafisk" viewTransition className="directory-link" data-p="" data-cursor="Explore">
             <span className="label">02 / Visual archive</span>
             <h2 className="display">Photo <em>&amp; Design.</em></h2><span className="directory-arrow" aria-hidden="true">↗</span>
             <p>Photography, posters &amp; art direction</p>
@@ -298,7 +299,7 @@ function Index() {
               ))}
             </div>
           </div>
-          <HalftoneEdge to="var(--haze)" />
+          <HomeSeam to="var(--haze)" />
         </section>
 
         <section id="contact" className="contact" data-p="">
