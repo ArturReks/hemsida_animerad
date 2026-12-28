@@ -157,7 +157,6 @@ function Index() {
               <span>Artur</span>
             </span>
             <ul className="cover-toc label" aria-label="In this portfolio">
-              <li className="dim">In this issue</li>
               <li><a href="#about"><span className="dim">01</span><span>Profile &amp; skills</span></a></li>
               <li><Link to="/projects" viewTransition><span className="dim">02</span><span>Selected work ↗</span></Link></li>
               <li><a href="#cv"><span className="dim">03</span><span>Career &amp; education</span></a></li>
@@ -166,8 +165,7 @@ function Index() {
             <span className="cn cn2 display" aria-hidden="true">
               <span>Rekstad</span>
             </span>
-            <a href="#introduction" className="cover-enter label"><span>Enter the portfolio</span><span aria-hidden="true">↓</span></a>
-            <span className="cover-end label" aria-hidden="true">Beyond the cover / Design in practice</span>
+            <a href="#introduction" className="cover-enter label" aria-label="Scroll to introduction"><span aria-hidden="true">↓</span></a>
           </div>
         </section>
 
@@ -196,10 +194,11 @@ function Index() {
                 </a>
               </div>
             </div>
-            <HalftoneEdge to="var(--night)" />
+            <HalftoneEdge to="var(--haze)" />
           </section>
 
         <section id="about" className="about" data-p="" aria-label="Profile">
+          <div className="profile-halftone dots plx" aria-hidden="true" />
           <div className="about-grid">
             <div className="about-text">
               <div className="about-tag label">
@@ -254,7 +253,7 @@ function Index() {
               </div>
             ))}
           </div>
-          <HalftoneEdge to="var(--night)" />
+          <HalftoneEdge to="var(--ink)" />
         </section>
 
         <section id="work" className="home-directory" aria-label="Explore my work">
@@ -288,8 +287,12 @@ function Index() {
           />
           <div className="cv-timeline" aria-label="Career and education timeline">
             {[{ year: "2023", names: ["Unit Manager", "Maths Tutor", "B.Sc. Industrial Design Engineering"] }, { year: "2024", names: ["Art Director"] }, { year: "2025", names: ["Cashier"] }, { year: "2026", names: ["Head Waiter, Grand Curiosa", "M.Sc. Industrial Design Engineering", "Chalmers Formula Student"] }].map((period) => (
-              <div className="timeline-period" key={period.year}>
-                <svg className="timeline-curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 C50 18 92 18 92 38 S8 64 8 78 S50 90 50 100" pathLength="1" /></svg>
+              <div className="timeline-period" key={period.year} data-timeline="">
+                <svg className="timeline-curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <path className="timeline-track" d="M50 0 C50 18 92 18 92 38 S8 64 8 78 S50 90 50 100" />
+                  <path className="timeline-travel" d="M50 0 C50 18 92 18 92 38 S8 64 8 78 S50 90 50 100" pathLength="1" />
+                  <ellipse className="timeline-traveller" cx="50" cy="0" rx="3" ry="0.7" />
+                </svg>
                 <div className="timeline-year display" data-rv="up">{period.year}<span className="timeline-year-dot" aria-hidden="true" /></div>
                 <div className="timeline-events">
                   {period.names.map((name) => {
@@ -323,7 +326,7 @@ function Index() {
               ))}
             </div>
           </div>
-          <HalftoneEdge to="var(--night)" />
+          <HalftoneEdge to="var(--haze)" />
         </section>
 
         <section id="contact" className="contact" data-p="">

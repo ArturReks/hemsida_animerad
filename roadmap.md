@@ -1,5 +1,5 @@
 # Current work
-- [x] Move the project stories and Formula Student into a dedicated projects page, keeping all interactions.
-- [x] Simplify the main page and align the other pages with the dark landing palette.
-- [x] Make the CV timeline wind from earliest to latest.
-- [x] Verify navigation, project stories, schematic transitions, timeline and phone layouts.
+- [x] Restore each project's distinct palette.
+- [x] Refine the main page with muted vibrant colour and halftones; remove landing filler.
+- [x] Animate the winding timeline with scroll progress and a travelling marker.
+- [x] Check desktop, phone, reverse scrolling and reduced motion.

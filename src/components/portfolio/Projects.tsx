@@ -332,7 +332,7 @@ export function Projects() {
     <>
       {PROJECTS.map((p, i) => {
         const isOpen = open[p.id] === true;
-        const style = { "--bg": "var(--night)", "--fg": "var(--haze)", "--ac": "var(--coral)", "--next": "var(--night)" } as CSSProperties;
+        const style = { "--bg": p.bg, "--fg": p.fg, "--ac": p.ac, "--next": p.next } as CSSProperties;
         const cls = ["feat", p.layout, p.rev ? "rev" : "", i % 2 === 1 ? "num-left" : ""].filter(Boolean).join(" ");
         const storyId = `story-${p.id}`;
         return (
@@ -417,7 +417,7 @@ export function Projects() {
                 </div>
               </div>
             </div>
-            <HalftoneEdge to="var(--night)" />
+            <HalftoneEdge to={p.next} />
           </article>
         );
       })}

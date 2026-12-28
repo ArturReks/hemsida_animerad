@@ -14,6 +14,7 @@ export function useSiteMotion(key: string = "") {
     const root = ref.current;
     if (!root) return;
     const reveals = root.querySelectorAll<HTMLElement>("[data-rv]");
+    const timeline = Array.from(root.querySelectorAll<HTMLElement>("[data-timeline]"));
     const revealVisible = () => {
       reveals.forEach((el) => {
         const r = el.getBoundingClientRect();
@@ -23,6 +24,7 @@ export function useSiteMotion(key: string = "") {
     revealVisible();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       reveals.forEach((el) => el.classList.add("in"));
+      timeline.forEach((el) => el.style.setProperty("--travel", "1"));
       return;
     }
 
@@ -55,6 +57,22 @@ export function useSiteMotion(key: string = "") {
         }
       }
       for (const [el, p] of next) el.style.setProperty("--p", p.toFixed(4));
+      for (const el of timeline) {
+        const r = el.getBoundingClientRect();
+        const travel = Math.min(1, Math.max(0, (vh * 0.55 - r.top) / r.height));
+        el.style.setProperty("--travel", travel.toFixed(4));
+        el.classList.toggle("travelling", travel > 0 && travel < 1);
+        const path = el.querySelector<SVGPathElement>(".timeline-travel");
+        const marker = el.querySelector<SVGEllipseElement>(".timeline-traveller");
+        if (path && marker) {
+          const point = path.getPointAtLength(path.getTotalLength() * travel);
+          marker.setAttribute("cx", point.x.toFixed(2));
+          marker.setAttribute("cy", point.y.toFixed(2));
+          // Keep the moving dot circular despite the stretched SVG gutter.
+          const gutterWidth = marker.ownerSVGElement?.getBoundingClientRect().width ?? r.width * 0.22;
+          marker.setAttribute("ry", (3 * gutterWidth / r.height).toFixed(3));
+        }
+      }
       revealVisible();
     };
     const schedule = () => {
