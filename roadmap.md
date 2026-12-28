@@ -1,5 +1,4 @@
 # Current work
-- [x] Restore each project's distinct palette.
-- [x] Refine the main page with muted vibrant colour and halftones; remove landing filler.
-- [x] Animate the winding timeline with scroll progress and a travelling marker.
-- [x] Check desktop, phone, reverse scrolling and reduced motion.
+- [x] Remove the Design meets engineering section and update its navigation references.
+- [x] Align page headers, graphic details and contact with the landing; preserve project palettes.
+- [x] Verify cover-to-profile navigation, other pages, timeline motion and phone layouts.

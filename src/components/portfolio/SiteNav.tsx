@@ -20,7 +20,7 @@ export function SiteNav({ home = false }: { home?: boolean }) {
       frame = 0;
       const distance = document.documentElement.scrollHeight - window.innerHeight;
       setPosition(distance > 0 ? Math.round(window.scrollY / distance * 1000) : 0);
-      const chapters = [{ hash: "hero", label: "Cover" }, { hash: "introduction", label: "Introduction" }, ...SECTIONS.slice(0, 1), { hash: "work", label: "Work" }, ...SECTIONS.slice(1)];
+      const chapters = [{ hash: "hero", label: "Cover" }, ...SECTIONS.slice(0, 1), { hash: "work", label: "Work" }, ...SECTIONS.slice(1)];
       let current = "Cover";
       for (const section of chapters) {
         if ((document.getElementById(section.hash)?.getBoundingClientRect().top ?? Infinity) <= window.innerHeight * 0.4) current = section.label;
@@ -80,7 +80,7 @@ export function SiteNav({ home = false }: { home?: boolean }) {
     <>
       {home ? <div className="page-position" role="group" aria-label={`Current section: ${chapter}`}>
         <span className="position-label label">{chapter}</span>
-        <div className="position-dots" aria-hidden="true">{["Cover", "Introduction", "About", "Work", "CV", "Contact"].map((name) => <i key={name} className={chapter === name ? "active" : ""} />)}</div>
+        <div className="position-dots" aria-hidden="true">{["Cover", "About", "Work", "CV", "Contact"].map((name) => <i key={name} className={chapter === name ? "active" : ""} />)}</div>
         <span className="position-line" aria-hidden="true" style={{ height: `${position / 10}%` }} />
       </div> : null}
       <nav className={navClass} aria-label="Main">

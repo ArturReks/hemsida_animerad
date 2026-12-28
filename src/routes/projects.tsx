@@ -29,6 +29,7 @@ function ProjectsPage() {
     <Atmosphere /><SiteNav />
     <main>
         <section id="projects" className="work-intro" data-p="">
+          <div className="project-cover-disc dots plx" aria-hidden="true" />
           <div className="project-masthead label"><Link to="/" viewTransition>← Portfolio</Link><Link to="/grafisk" viewTransition>Photo &amp; Design ↗</Link></div>
           <div className="label dim" style={{ marginBottom: "2rem", display: "flex", gap: "1.5rem" }}>
             <span>02</span>

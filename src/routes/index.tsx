@@ -165,37 +165,9 @@ function Index() {
             <span className="cn cn2 display" aria-hidden="true">
               <span>Rekstad</span>
             </span>
-            <a href="#introduction" className="cover-enter label" aria-label="Scroll to introduction"><span aria-hidden="true">↓</span></a>
+            <a href="#about" className="cover-enter label" aria-label="Scroll to profile"><span aria-hidden="true">↓</span></a>
           </div>
         </section>
-
-          <section id="introduction" className="cover-band" data-p="">
-            <Lines
-              as="p"
-              className="cover-say"
-              label="Design meets engineering."
-              lines={[
-                <>
-                  Design <em>meets</em>
-                </>,
-                "engineering.",
-              ]}
-            />
-            <div className="cover-intro" data-rv="up">
-              <p className="cover-sub">
-                I'm Artur — a master's student in Industrial Design Engineering at Chalmers. I work where user
-                research, form and hands-on engineering meet: from interviews and sketches to CAD, composites and
-                things you can actually hold.
-              </p>
-              <div className="cover-cta">
-                <Link to="/projects" viewTransition className="project-action">View my projects ↗</Link>
-                <a href="#contact" className="project-action">
-                  Get in touch
-                </a>
-              </div>
-            </div>
-            <HalftoneEdge to="var(--haze)" />
-          </section>
 
         <section id="about" className="about" data-p="" aria-label="Profile">
           <div className="profile-halftone dots plx" aria-hidden="true" />
@@ -330,6 +302,7 @@ function Index() {
         </section>
 
         <section id="contact" className="contact" data-p="">
+          <div className="contact-halftone dots plx" aria-hidden="true" />
           <div className="label" style={{ marginBottom: "2rem", display: "flex", gap: "1.5rem" }}>
             <span>04</span>
             <span>Contact</span>
