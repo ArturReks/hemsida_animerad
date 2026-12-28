@@ -35,3 +35,4 @@ use the editor.
 - Scroll motion runs through `useSiteMotion` in `src/components/portfolio/Motion.tsx` (`data-rv` reveals, `data-p` scroll progress exposed as the `--p` CSS variable); add motion with those hooks instead of a new animation library, and keep it disabled under `prefers-reduced-motion`.
 - Images and video live on the Lovable CDN as `.asset.json` pointers under `src/assets/`, exported through `src/assets/media.ts`; add new media there rather than committing binaries.
 - The contact form posts from the browser to Web3Forms (kept from the original site) with its public browser key; keep that provider unless the user asks to change it.
+- Keep detailed product and engineering stories, including Formula Student, on `/projects`; the home page prioritizes personal information and links to work, so visitors can find Artur's information without traversing project spreads.

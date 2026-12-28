@@ -1,11 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, type CSSProperties, type PointerEvent } from "react";
+import { type CSSProperties, type PointerEvent } from "react";
 
-import { teaserImages } from "@/assets/media";
-import { FormulaSchematic } from "@/components/portfolio/FormulaSchematic";
 import { ContactForm } from "@/components/portfolio/ContactForm";
-import { Atmosphere, Duo, HalftoneEdge, Lines, useSiteMotion } from "@/components/portfolio/Motion";
-import { PROJECT_INDEX, Projects } from "@/components/portfolio/Projects";
+import { Atmosphere, HalftoneEdge, Lines, useSiteMotion } from "@/components/portfolio/Motion";
 import { SiteNav } from "@/components/portfolio/SiteNav";
 
 const TITLE = "Artur Rekstad — Industrial Design Engineer & Product Designer";
@@ -120,15 +117,8 @@ const COURSES = [
   "Introduction to AI",
 ];
 
-const FORMULA_STAGES = [
-  { name: "Design", title: "CAD & collaboration", text: "I develop CAD models through the full design process in Siemens NX, collaborating with the team through Siemens Teamcenter.", detail: "My responsibilities: the firewall and additive manufacturing." },
-  { name: "Analyse", title: "Composite simulation", text: "I use ANSYS composite analysis to select fibre orientations and core thickness to meet stiffness requirements under representative load cases.", detail: "My contribution: the carbon fibre reinforced polymer (CFRP) monocoque chassis." },
-  { name: "Make & test", title: "From simulation to physical panels", text: "I made and tested panels using a hydraulic press, then compared the results with ANSYS composite simulation predictions.", detail: "Development and manufacture of the CFRP monocoque chassis." },
-];
-
 function Index() {
   const ref = useSiteMotion();
-  const [formulaStage, setFormulaStage] = useState(0);
   /** The cover's layers drift a little with the mouse (CSS reads --mx / --my). */
   const onCoverMove = (e: PointerEvent<HTMLElement>) => {
     if (e.pointerType !== "mouse") return;
@@ -142,7 +132,7 @@ function Index() {
   };
 
   return (
-    <div className="ar" ref={ref}>
+    <div className="ar home-page" ref={ref}>
       <Atmosphere />
       <SiteNav home />
 
@@ -168,20 +158,10 @@ function Index() {
             </span>
             <ul className="cover-toc label" aria-label="In this portfolio">
               <li className="dim">In this issue</li>
-              {PROJECT_INDEX.slice(0, 3).map((p, i) => (
-                <li key={p.id}>
-                  <a href={`#project-${p.id}`}>
-                    <span className="dim">{String(i + 1).padStart(2, "0")}</span>
-                    <span>{p.name}</span>
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a href="#projects">
-                  <span className="dim">+{PROJECT_INDEX.length - 3}</span>
-                  <span>All projects ↓</span>
-                </a>
-              </li>
+              <li><a href="#about"><span className="dim">01</span><span>Profile &amp; skills</span></a></li>
+              <li><Link to="/projects" viewTransition><span className="dim">02</span><span>Selected work ↗</span></Link></li>
+              <li><a href="#cv"><span className="dim">03</span><span>Career &amp; education</span></a></li>
+              <li><a href="#contact"><span className="dim">04</span><span>Contact</span></a></li>
             </ul>
             <span className="cn cn2 display" aria-hidden="true">
               <span>Rekstad</span>
@@ -210,15 +190,13 @@ function Index() {
                 things you can actually hold.
               </p>
               <div className="cover-cta">
-                <a href="#projects" className="btn solid">
-                  View my projects ↓
-                </a>
-                <a href="#contact" className="btn">
+                <Link to="/projects" viewTransition className="project-action">View my projects ↗</Link>
+                <a href="#contact" className="project-action">
                   Get in touch
                 </a>
               </div>
             </div>
-            <HalftoneEdge to="var(--haze)" />
+            <HalftoneEdge to="var(--night)" />
           </section>
 
         <section id="about" className="about" data-p="" aria-label="Profile">
@@ -276,89 +254,27 @@ function Index() {
               </div>
             ))}
           </div>
-          <HalftoneEdge to="var(--ink)" />
+          <HalftoneEdge to="var(--night)" />
         </section>
 
-        <section id="projects" className="work-intro" data-p="">
-          <div className="label dim" style={{ marginBottom: "2rem", display: "flex", gap: "1.5rem" }}>
-            <span>02</span>
-            <span>Selected work</span>
-          </div>
-          <Lines
-            className="display"
-            label="Selected work, seven projects"
-            lines={[
-              "Selected",
-              <>
-                <em>work</em>
-                <sup>(07)</sup>
-              </>,
-            ]}
-          />
-          <p data-rv="up">
-            Seven projects from Chalmers — a thesis, course work and team projects. Each one opens up into the
-            brief, the problem and how we got to the result.
-          </p>
-          <ol className="work-index label">
-            {PROJECT_INDEX.map((p, i) => (
-              <li key={p.id}>
-                <a href={`#project-${p.id}`}>
-                  <span className="dim">{String(i + 1).padStart(2, "0")}</span>
-                  <span>{p.name}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
+        <section id="work" className="home-directory" aria-label="Explore my work">
+          <div className="label"><span>02 / Work</span><span>Two ways into the portfolio</span></div>
+          <Link to="/projects" viewTransition className="directory-link" data-cursor="Explore">
+            <span className="label">01 / Product design &amp; engineering</span>
+            <h2 className="display">Selected <em>work.</em></h2><span className="directory-arrow" aria-hidden="true">↗</span>
+            <p>Seven project stories &amp; Chalmers Formula Student</p>
+          </Link>
+          <Link to="/grafisk" viewTransition className="directory-link" data-cursor="Explore">
+            <span className="label">02 / Visual archive</span>
+            <h2 className="display">Photo <em>&amp; Design.</em></h2><span className="directory-arrow" aria-hidden="true">↗</span>
+            <p>Photography, posters &amp; art direction</p>
+          </Link>
         </section>
-
-        <Projects />
-
-        <section id="formula" className="formula" data-p="" aria-label="Formula Student">
-          <div className="formula-kicker label"><span>03 / Engineering in practice</span><span>Course project · September 2026 — Present</span></div>
-          <Lines className="formula-title display" label="Chalmers Formula Student" lines={["Chalmers", <em key="formula">Formula</em>, "Student"]} />
-          <p className="formula-lead">Designing, simulating and making — as part of the Chalmers Formula Student team.</p>
-          <div className="formula-workflow">
-            <div className="formula-selector" role="group" aria-label="Explore Formula Student work">
-              {FORMULA_STAGES.map((stage, i) => <button type="button" key={stage.name} aria-pressed={formulaStage === i} aria-controls={`formula-stage-${i}`} onClick={() => setFormulaStage(i)}><span className="label">0{i + 1}</span><span>{stage.name}</span><i aria-hidden="true">↗</i></button>)}
-            </div>
-            <div className={`formula-panels stage-${formulaStage}`} aria-label={`${FORMULA_STAGES[formulaStage]?.name} schematic`} role="img" style={{ "--layer": formulaStage } as CSSProperties}>
-              <i /><i /><i />
-              <FormulaSchematic />
-              <span className="label">{formulaStage === 0 ? "Composite layers" : formulaStage === 1 ? "Composite analysis" : "Physical panel testing"} / illustrative schematic</span>
-            </div>
-            <div className="formula-detail">
-              {FORMULA_STAGES.map((stage, i) => <div key={stage.name} id={`formula-stage-${i}`} hidden={formulaStage !== i}><h3>{stage.title}</h3><p>{stage.text}</p><p className="formula-responsibility">{stage.detail}</p></div>)}
-            </div>
-          </div>
-          <HalftoneEdge to="var(--ultra)" />
-        </section>
-
-        <Link to="/grafisk" viewTransition className="teaser" id="visual-work" data-p="" data-cursor="Open" aria-label="04 — Photo & Design. Open the archive">
-          <div className="teaser-head">
-            <Lines
-              className="display"
-              label="Photo & Design"
-              lines={[
-                "Photo",
-                <>
-                  <em>&amp;</em> Design
-                </>,
-              ]}
-            />
-            <span className="label">04 — Posters, photography &amp; art direction · Open the archive →</span>
-          </div>
-          <div className="rail" aria-hidden="true">
-            {teaserImages.map((g) => (
-              <Duo key={g.thumb} src={g.full} alt="" mode="hover" tactile width={g.width} height={g.height} />
-            ))}
-          </div>
-          <HalftoneEdge to="var(--ink)" />
-        </Link>
 
         <section id="cv" className="cv" data-p="">
           <div className="cv-orb dots plx" aria-hidden="true" />
           <div className="label dim" style={{ marginBottom: "2rem", display: "flex", gap: "1.5rem" }}>
-            <span>05</span>
+            <span>03</span>
             <span>Curriculum vitae</span>
           </div>
           <Lines
@@ -371,8 +287,9 @@ function Index() {
             ]}
           />
           <div className="cv-timeline" aria-label="Career and education timeline">
-            {[{ year: "2026", names: ["M.Sc. Industrial Design Engineering", "Chalmers Formula Student", "Head Waiter, Grand Curiosa"] }, { year: "2025", names: ["Cashier"] }, { year: "2024", names: ["Art Director"] }, { year: "2023", names: ["B.Sc. Industrial Design Engineering", "Unit Manager", "Maths Tutor"] }].map((period) => (
+            {[{ year: "2023", names: ["Unit Manager", "Maths Tutor", "B.Sc. Industrial Design Engineering"] }, { year: "2024", names: ["Art Director"] }, { year: "2025", names: ["Cashier"] }, { year: "2026", names: ["Head Waiter, Grand Curiosa", "M.Sc. Industrial Design Engineering", "Chalmers Formula Student"] }].map((period) => (
               <div className="timeline-period" key={period.year}>
+                <svg className="timeline-curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 C50 18 92 18 92 38 S8 64 8 78 S50 90 50 100" pathLength="1" /></svg>
                 <div className="timeline-year display" data-rv="up">{period.year}<span className="timeline-year-dot" aria-hidden="true" /></div>
                 <div className="timeline-events">
                   {period.names.map((name) => {
@@ -406,12 +323,12 @@ function Index() {
               ))}
             </div>
           </div>
-          <HalftoneEdge to="var(--coral)" />
+          <HalftoneEdge to="var(--night)" />
         </section>
 
         <section id="contact" className="contact" data-p="">
           <div className="label" style={{ marginBottom: "2rem", display: "flex", gap: "1.5rem" }}>
-            <span>06</span>
+            <span>04</span>
             <span>Contact</span>
           </div>
           <Lines

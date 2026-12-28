@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as GrafiskRouteImport } from './routes/grafisk'
 import { Route as GrafiskDothtmlRouteImport } from './routes/grafisk[.]html'
 import { Route as IndexDothtmlRouteImport } from './routes/index[.]html'
+import { Route as ProjectsRouteImport } from './routes/projects'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const IndexDothtmlRoute = IndexDothtmlRouteImport.update({
   path: '/index.html',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/grafisk': typeof GrafiskRoute
   '/grafisk.html': typeof GrafiskDothtmlRoute
   '/index.html': typeof IndexDothtmlRoute
+  '/projects': typeof ProjectsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/grafisk': typeof GrafiskRoute
   '/grafisk.html': typeof GrafiskDothtmlRoute
   '/index.html': typeof IndexDothtmlRoute
+  '/projects': typeof ProjectsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,20 @@ export interface FileRoutesById {
   '/grafisk': typeof GrafiskRoute
   '/grafisk.html': typeof GrafiskDothtmlRoute
   '/index.html': typeof IndexDothtmlRoute
+  '/projects': typeof ProjectsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/grafisk' | '/grafisk.html' | '/index.html'
+  fullPaths: '/' | '/grafisk' | '/grafisk.html' | '/index.html' | '/projects'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/grafisk' | '/grafisk.html' | '/index.html'
-  id: '__root__' | '/' | '/grafisk' | '/grafisk.html' | '/index.html'
+  to: '/' | '/grafisk' | '/grafisk.html' | '/index.html' | '/projects'
+  id:
+    | '__root__'
+    | '/'
+    | '/grafisk'
+    | '/grafisk.html'
+    | '/index.html'
+    | '/projects'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +82,7 @@ export interface RootRouteChildren {
   GrafiskRoute: typeof GrafiskRoute
   GrafiskDothtmlRoute: typeof GrafiskDothtmlRoute
   IndexDothtmlRoute: typeof IndexDothtmlRoute
+  ProjectsRoute: typeof ProjectsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +115,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexDothtmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +130,7 @@ const rootRouteChildren: RootRouteChildren = {
   GrafiskRoute: GrafiskRoute,
   GrafiskDothtmlRoute: GrafiskDothtmlRoute,
   IndexDothtmlRoute: IndexDothtmlRoute,
+  ProjectsRoute: ProjectsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

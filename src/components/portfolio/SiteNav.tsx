@@ -3,8 +3,6 @@ import { useEffect, useState, type ReactNode } from "react";
 
 const SECTIONS = [
   { hash: "about", label: "About" },
-  { hash: "projects", label: "Projects" },
-  { hash: "formula", label: "Formula Student" },
   { hash: "cv", label: "CV" },
   { hash: "contact", label: "Contact" },
 ];
@@ -22,7 +20,7 @@ export function SiteNav({ home = false }: { home?: boolean }) {
       frame = 0;
       const distance = document.documentElement.scrollHeight - window.innerHeight;
       setPosition(distance > 0 ? Math.round(window.scrollY / distance * 1000) : 0);
-      const chapters = [{ hash: "hero", label: "Cover" }, { hash: "introduction", label: "Introduction" }, ...SECTIONS.slice(0, 2), { hash: "formula", label: "Formula Student" }, { hash: "visual-work", label: "Photo & Design" }, ...SECTIONS.slice(3)];
+      const chapters = [{ hash: "hero", label: "Cover" }, { hash: "introduction", label: "Introduction" }, ...SECTIONS.slice(0, 1), { hash: "work", label: "Work" }, ...SECTIONS.slice(1)];
       let current = "Cover";
       for (const section of chapters) {
         if ((document.getElementById(section.hash)?.getBoundingClientRect().top ?? Infinity) <= window.innerHeight * 0.4) current = section.label;
@@ -82,7 +80,7 @@ export function SiteNav({ home = false }: { home?: boolean }) {
     <>
       {home ? <div className="page-position" role="group" aria-label={`Current section: ${chapter}`}>
         <span className="position-label label">{chapter}</span>
-        <div className="position-dots" aria-hidden="true">{["Cover", "Introduction", "About", "Projects", "Formula Student", "Photo & Design", "CV", "Contact"].map((name) => <i key={name} className={chapter === name ? "active" : ""} />)}</div>
+        <div className="position-dots" aria-hidden="true">{["Cover", "Introduction", "About", "Work", "CV", "Contact"].map((name) => <i key={name} className={chapter === name ? "active" : ""} />)}</div>
         <span className="position-line" aria-hidden="true" style={{ height: `${position / 10}%` }} />
       </div> : null}
       <nav className={navClass} aria-label="Main">
@@ -96,6 +94,7 @@ export function SiteNav({ home = false }: { home?: boolean }) {
           </Link>
         )}
         <ul className="label">
+          <li><Link to="/projects" viewTransition onClick={close}>Projects</Link></li>
           {SECTIONS.map((s) => (
             <li key={s.hash}>{section(s.hash, s.label)}</li>
           ))}
@@ -112,12 +111,13 @@ export function SiteNav({ home = false }: { home?: boolean }) {
         </button>
       </nav>
       <div className={open ? "menu open" : "menu"} id="site-menu" aria-hidden={!open}>
+        <div><Link to="/projects" viewTransition onClick={close}><span className="label">01</span>Projects</Link></div>
         {SECTIONS.map((s, i) => (
           <div key={s.hash}>
             {section(
               s.hash,
               <>
-                <span className="label">0{i + 1}</span>
+                <span className="label">0{i + 2}</span>
                 {s.label}
               </>,
             )}
@@ -126,7 +126,7 @@ export function SiteNav({ home = false }: { home?: boolean }) {
         <div>
           {gallery(
             <>
-              <span className="label">06</span>
+              <span className="label">05</span>
               Photo &amp; Design
             </>,
           )}

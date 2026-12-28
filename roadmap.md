@@ -1,5 +1,5 @@
 # Current work
-- [x] Replace the slider with a discreet current-section indicator.
-- [x] Build dimensional dotted analysis and press-test schematics with retained transitions.
-- [x] Turn the CV into an illustrated chronological timeline without changing facts.
-- [x] Check desktop, phone, section location, stage transitions, and reduced motion.
+- [x] Move the project stories and Formula Student into a dedicated projects page, keeping all interactions.
+- [x] Simplify the main page and align the other pages with the dark landing palette.
+- [x] Make the CV timeline wind from earliest to latest.
+- [x] Verify navigation, project stories, schematic transitions, timeline and phone layouts.
