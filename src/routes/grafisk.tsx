@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { z } from "zod";
 
 import { galleryImages } from "@/assets/media";
 import { Lightbox } from "@/components/portfolio/Lightbox";
+import { Atmosphere, Duo, Lines, useSiteMotion } from "@/components/portfolio/Motion";
 import { SiteNav } from "@/components/portfolio/SiteNav";
 
 const TITLE = "Photo & Design — Artur Rekstad";
@@ -39,6 +40,7 @@ function GalleryPage() {
   const [fading, setFading] = useState(false);
   const [lightIndex, setLightIndex] = useState<number | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const ref = useSiteMotion(filter);
 
   useEffect(
     () => () => {
@@ -49,6 +51,11 @@ function GalleryPage() {
 
   const visible = galleryImages.filter((img) => filter === "alla" || img.category === filter);
   const count = visible.length;
+  const counts: Record<Filter, number> = {
+    alla: galleryImages.length,
+    foto: galleryImages.filter((g) => g.category === "foto").length,
+    grafisk: galleryImages.filter((g) => g.category === "grafisk").length,
+  };
 
   function setFilter(next: Filter) {
     if (next === filter) return;
@@ -62,7 +69,7 @@ function GalleryPage() {
         resetScroll: false,
       });
       setFading(false);
-    }, 150);
+    }, 200);
   }
 
   const shift = useCallback(
@@ -72,58 +79,83 @@ function GalleryPage() {
   const close = useCallback(() => setLightIndex(null), []);
 
   return (
-    <div className="ar gallery-page">
+    <div className="ar" ref={ref}>
+      <Atmosphere />
       <SiteNav />
 
-      <div className="page-header">
-        <div>
-          <span className="mono">Archive — Visual Work</span>
-          <h1 className="display">Photo &amp; Design</h1>
+      <header className="g-hero" data-p="">
+        <div className="orb dots plx" aria-hidden="true" />
+        <div className="label dim" style={{ marginBottom: "2rem", display: "flex", gap: "1.5rem", position: "relative" }}>
+          <span>Archive</span>
+          <span>Visual work</span>
+        </div>
+        <Lines
+          as="h1"
+          className="display"
+          label="Photo & Design"
+          lines={[
+            "Photo",
+            <>
+              <em>&amp;</em> Design
+            </>,
+          ]}
+        />
+        <div className="g-bar">
           <p>Photography · Graphic design · Art direction</p>
+          <div className="filters" role="group" aria-label="Filter works">
+            {FILTERS.map((f) => (
+              <button
+                key={f.value}
+                type="button"
+                className={f.value === filter ? "filter-btn active" : "filter-btn"}
+                aria-pressed={f.value === filter}
+                aria-label={f.label}
+                onClick={() => setFilter(f.value)}
+              >
+                {f.label}
+                <sup aria-hidden="true">{counts[f.value]}</sup>
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="filters" role="group" aria-label="Filter works">
-          {FILTERS.map((f) => (
-            <button
-              key={f.value}
-              type="button"
-              className={f.value === filter ? "filter-btn active" : "filter-btn"}
-              aria-pressed={f.value === filter}
-              onClick={() => setFilter(f.value)}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
-      </div>
+      </header>
 
       <main className="gallery" style={{ opacity: fading ? 0 : 1 }}>
         {visible.map((img, i) => {
           const tag = (img.category === "grafisk" ? "GD." : "PH.") + String(i + 1).padStart(2, "0");
+          const slot = i % 8;
+          const large = slot === 0 || slot === 3 || slot === 4 || slot === 7;
           return (
             <button
               type="button"
-              className="g-item"
-              key={img.thumb}
+              className={`g-item s${slot}`}
+              key={`${filter}-${img.thumb}`}
               aria-label={`Open ${tag}`}
+              data-cursor="View"
               onClick={() => setLightIndex(i)}
             >
-              <span className="g-idx">{tag}</span>
-              <img
-                src={img.thumb}
+              <Duo
+                src={large ? img.full : img.thumb}
                 alt={img.category === "grafisk" ? `Graphic design work ${tag}` : `Photograph ${tag}`}
-                width={img.width}
-                height={img.height}
-                {...(i === 0 ? { fetchPriority: "high" as const } : i < 3 ? {} : { loading: "lazy" as const })}
+                reveal="clip"
+                eager={i < 2}
+                style={{ "--ar": `${img.width} / ${img.height}` } as CSSProperties}
               />
+              <span className="g-idx label">
+                <b>{tag}</b>
+                <span className="dim">{img.category === "grafisk" ? "Graphic design" : "Photography"}</span>
+              </span>
             </button>
           );
         })}
       </main>
 
-      <footer className="light">
+      <footer className="g-foot label">
         <div>{count} works</div>
         <div>
-          <Link to="/">← Back to portfolio</Link>
+          <Link to="/" viewTransition>
+            ← Back to portfolio
+          </Link>
         </div>
       </footer>
 

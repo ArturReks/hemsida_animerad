@@ -28,7 +28,7 @@ export function ContactForm() {
   }
 
   return (
-    <div>
+    <div className="contact-form" data-rv="up">
       {status === "sent" ? (
         <div className="form-note" role="status">
           <p className="t">Message sent.</p>
@@ -78,7 +78,7 @@ export function ContactForm() {
               maxLength={5000}
             />
           </div>
-          <button type="submit" className="btn-send" disabled={status === "sending"}>
+          <button type="submit" className="btn btn-send" disabled={status === "sending"}>
             {status === "sending" ? "Sending..." : "Send message →"}
           </button>
         </form>

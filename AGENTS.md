@@ -31,6 +31,7 @@ use the editor.
 
 ## Project rules
 
-- Site styles are the original site's CSS ported into `src/styles.css`, scoped under the `.ar` wrapper class; keep new portfolio styles there so the pages stay visually identical to the source.
+- The site's visual system (identity palette tokens, type, textures, motion classes) lives in `src/styles.css`, scoped under the `.ar` wrapper class; build new sections from those tokens and classes rather than one-off styles, so the art direction stays cohesive.
+- Scroll motion runs through `useSiteMotion` in `src/components/portfolio/Motion.tsx` (`data-rv` reveals, `data-p` scroll progress exposed as the `--p` CSS variable); add motion with those hooks instead of a new animation library, and keep it disabled under `prefers-reduced-motion`.
 - Images and video live on the Lovable CDN as `.asset.json` pointers under `src/assets/`, exported through `src/assets/media.ts`; add new media there rather than committing binaries.
 - The contact form posts from the browser to Web3Forms (kept from the original site) with its public browser key; keep that provider unless the user asks to change it.

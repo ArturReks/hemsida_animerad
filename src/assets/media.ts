@@ -122,3 +122,8 @@ export const media = {
   posterFull: posterFull.url,
   speaker: speaker.url,
 };
+
+/** Pieces from the Photo & Design archive used on the home page. */
+export const teaserImages: GalleryImage[] = [0, 7, 10, 15, 2, 3, 8, 11, 16]
+  .map((i) => galleryImages[i])
+  .filter((g): g is GalleryImage => g !== undefined);

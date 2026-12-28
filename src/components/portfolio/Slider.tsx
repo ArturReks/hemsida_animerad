@@ -23,7 +23,7 @@ export function Slider({ slides, label, plain, slideStyle, style, onSlideClick }
             <button
               type="button"
               key={src}
-              className="slide"
+              className={i === index ? "slide current" : "slide"}
               style={{ cursor: "zoom-in", ...slideStyle }}
               aria-label={`Enlarge ${label} image ${i + 1}`}
               tabIndex={i === index ? 0 : -1}
@@ -32,7 +32,7 @@ export function Slider({ slides, label, plain, slideStyle, style, onSlideClick }
               <img src={src} alt="" loading="lazy" />
             </button>
           ) : (
-            <div className="slide" key={src} style={slideStyle}>
+            <div className={i === index ? "slide current" : "slide"} key={src} style={slideStyle}>
               <img src={src} alt={`${label} ${i + 1}`} loading="lazy" />
             </div>
           ),
