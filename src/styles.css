@@ -666,14 +666,15 @@ body { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.5; ove
 .ar.projects-page .work-intro > :not(.project-cover-disc) { position: relative; z-index: 1; }
 .ar.projects-page .work-intro h2 em { color: var(--acid); }
 .ar.projects-page .g-foot { background: var(--ink); }
-.ar.projects-page .work-intro { padding-top: clamp(5rem, 7vw, 8rem); }
-.ar.projects-page .work-intro h2 { font-size: clamp(4rem, 13vw, 15rem); }
+.ar.projects-page .work-intro { padding-top: clamp(5rem, 7vw, 8rem); padding-bottom: clamp(5rem, 9vw, 10rem); }
+.ar .project-opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6vw; align-items: start; }
+.ar.projects-page .work-intro h2 { font-size: clamp(4rem, 8vw, 11rem); line-height: 0.95; margin-top: 0.5rem; }
+.ar.projects-page .work-intro h2 em { transform: none; font-size: 1em; margin-left: 6vw; }
 /* Let composition do the labelling: loose type, print shapes, fewer rules. */
 .ar .project-masthead, .ar .g-masthead { border: 0; }
-.ar .work-index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem 6vw; margin-top: 4rem; padding-bottom: 3rem; }
+.ar .work-index { grid-template-columns: 1fr; gap: 0.65rem; margin: 0; padding-bottom: 0; }
 .ar .work-index li { min-width: 0; }
-.ar .work-index li:nth-child(even) { transform: translateY(2.5rem); }
-.ar .work-index a { position: relative; border: 0; gap: 1.5rem; font-family: var(--font-serif); font-size: clamp(1.5rem, 2.5vw, 2.8rem); line-height: 1.12; padding: 0.6rem 0 0.6rem 1.5rem; }
+.ar .work-index a { position: relative; border: 0; gap: 1rem; font-family: var(--font-serif); font-size: clamp(1.3rem, 1.75vw, 2.2rem); line-height: 1.2; padding: 0.6rem 0 0.6rem 1.5rem; }
 .ar .work-index a::before { content: ""; position: absolute; left: 0; top: 0.9rem; width: 8px; height: 8px; border-radius: 50%; background: var(--acid); transition: transform 0.5s var(--ease); }
 .ar .work-index a i { font-style: normal; color: var(--acid); font-size: 0.8em; opacity: 0; transform: translate(-8px, -8px); transition: opacity 0.4s, transform 0.5s var(--ease); }
 .ar .work-index a:hover, .ar .work-index a:focus-visible { padding-left: 1.5rem; }
@@ -698,8 +699,9 @@ body { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.5; ove
 .ar .g-sheet::before { display: none; }
 .ar .g-hero h1 .ln:first-child, .ar .g-mount { border-bottom: 0; }
 @media (max-width: 700px) {
+  .ar .project-opening { grid-template-columns: 1fr; gap: 3rem; }
+  .ar.projects-page .work-intro h2 { font-size: 17vw; }
   .ar .work-index { grid-template-columns: 1fr; gap: 1rem; }
-  .ar .work-index li:nth-child(even) { transform: none; padding-left: 8vw; }
   .ar.home-page .directory-secondary { margin-left: 6vw; }
 }
 @media (prefers-reduced-motion: reduce) {

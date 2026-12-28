@@ -30,10 +30,11 @@ function ProjectsPage() {
     <main>
         <section id="projects" className="work-intro" data-p="">
           <div className="project-cover-disc dots plx" aria-hidden="true" />
-          <div className="project-masthead label"><Link to="/" viewTransition>← Portfolio</Link><Link to="/grafisk" viewTransition>Photo &amp; Design ↗</Link></div>
+          <div className="project-masthead label"><Link to="/" viewTransition>← Portfolio</Link></div>
+          <div className="project-opening">
           <Lines
             className="display"
-            label="Selected work, seven projects"
+            label="Selected work"
             lines={[
               "Selected",
               <>
@@ -41,10 +42,6 @@ function ProjectsPage() {
               </>,
             ]}
           />
-          <p data-rv="up">
-            Seven projects from Chalmers — a thesis, course work and team projects. Each one opens up into the
-            brief, the problem and how we got to the result.
-          </p>
           <ol className="work-index">
             {PROJECT_INDEX.map((p) => (
               <li key={p.id}>
@@ -56,6 +53,7 @@ function ProjectsPage() {
             ))}
             <li><a href="#formula"><span>Chalmers Formula Student</span><i aria-hidden="true">↘</i></a></li>
           </ol>
+          </div>
         </section>
 
         <Projects />
@@ -82,6 +80,6 @@ function ProjectsPage() {
 
 
     </main>
-    <footer className="g-foot label"><Link to="/" hash="contact" viewTransition>Get in touch ↗</Link><Link to="/" viewTransition>← Back to portfolio</Link></footer>
+    <footer className="g-foot label"><Link to="/" hash="contact" viewTransition>Get in touch ↗</Link><Link to="/grafisk" viewTransition>Photo &amp; Design ↗</Link><Link to="/" viewTransition>← Back to portfolio</Link></footer>
   </div>;
 }

@@ -226,14 +226,11 @@ function Index() {
 
         <section id="work" className="home-directory" data-p="" aria-label="Explore my work">
           <Link to="/projects" viewTransition className="directory-link directory-primary" data-p="" data-cursor="Explore">
-            <span className="label">Explore the projects</span>
             <h2 className="display">Selected <em>work.</em></h2><span className="directory-arrow" aria-hidden="true">↗</span>
-            <p>Seven project stories &amp; Chalmers Formula Student</p>
           </Link>
           <Link to="/grafisk" viewTransition className="directory-link directory-secondary" data-p="" data-cursor="Explore">
             <span className="label">Also, on the visual side</span>
             <h2 className="display">Photo <em>&amp; Design.</em></h2><span className="directory-arrow" aria-hidden="true">↗</span>
-            <p>Photography, posters &amp; art direction</p>
           </Link>
         </section>
 
