@@ -80,13 +80,10 @@ export function SiteNav({ home = false }: { home?: boolean }) {
 
   return (
     <>
-      {home ? <div className="page-position">
-        <div className="label"><span>{chapter}</span><span>{Math.round(position / 10)}%</span></div>
-        <input type="range" min="0" max="1000" value={position} aria-label="Page position" aria-valuetext={`${chapter}, ${Math.round(position / 10)} percent`} onChange={(e) => {
-          const next = Number(e.currentTarget.value);
-          setPosition(next);
-          window.scrollTo({ top: next / 1000 * (document.documentElement.scrollHeight - window.innerHeight), behavior: "instant" });
-        }} />
+      {home ? <div className="page-position" role="group" aria-label={`Current section: ${chapter}`}>
+        <span className="position-label label">{chapter}</span>
+        <div className="position-dots" aria-hidden="true">{["Cover", "Introduction", "About", "Projects", "Formula Student", "Photo & Design", "CV", "Contact"].map((name) => <i key={name} className={chapter === name ? "active" : ""} />)}</div>
+        <span className="position-line" aria-hidden="true" style={{ height: `${position / 10}%` }} />
       </div> : null}
       <nav className={navClass} aria-label="Main">
         {home ? (

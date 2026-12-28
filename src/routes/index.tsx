@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type CSSProperties, type PointerEvent } from "react";
 
 import { teaserImages } from "@/assets/media";
+import { FormulaSchematic } from "@/components/portfolio/FormulaSchematic";
 import { ContactForm } from "@/components/portfolio/ContactForm";
 import { Atmosphere, Duo, HalftoneEdge, Lines, useSiteMotion } from "@/components/portfolio/Motion";
 import { PROJECT_INDEX, Projects } from "@/components/portfolio/Projects";
@@ -322,16 +323,7 @@ function Index() {
             </div>
             <div className={`formula-panels stage-${formulaStage}`} aria-label={`${FORMULA_STAGES[formulaStage]?.name} schematic`} role="img" style={{ "--layer": formulaStage } as CSSProperties}>
               <i /><i /><i />
-              <svg className="formula-analysis" viewBox="0 0 500 320" aria-hidden="true">
-                <g className="analysis-grid" fill="none"><path d="M65 65H390V250H65Z M65 110H390 M65 155H390 M65 200H390 M120 65V250 M175 65V250 M230 65V250 M285 65V250 M340 65V250" /></g>
-                <g className="analysis-stress" fill="none"><ellipse cx="250" cy="155" rx="125" ry="65"/><ellipse cx="250" cy="155" rx="85" ry="43"/><ellipse cx="250" cy="155" rx="40" ry="20"/></g>
-                <g fill="none"><path d="M410 65V250 M400 65H420 M400 250H420 M250 20V55 M242 45L250 55L258 45" /></g>
-                <text x="65" y="290">Fibre orientation / core thickness</text><text x="285" y="35">Applied load ↓</text>
-              </svg>
-              <svg className="formula-test" viewBox="0 0 500 320" aria-hidden="true">
-                <g fill="none"><path d="M75 250V45H345V250 M60 250H360 M75 70H345 M210 70V105"/><path className="press-ram" d="M180 105H240V150H180Z M210 150V175 M202 165L210 175L218 165"/><path d="M115 200H305 M130 200L120 220H140Z M290 200L280 220H300Z"/><path className="test-panel" d="M120 190Q210 220 300 190"/><path d="M365 120H410V220H475 M410 175L430 168L450 145L475 130"/></g>
-                <text x="100" y="285">Hydraulic press / panel test</text><text x="365" y="105">Compare</text><text x="365" y="245">Simulation</text>
-              </svg>
+              <FormulaSchematic />
               <span className="label">{formulaStage === 0 ? "Composite layers" : formulaStage === 1 ? "Composite analysis" : "Physical panel testing"} / illustrative schematic</span>
             </div>
             <div className="formula-detail">
@@ -378,33 +370,30 @@ function Index() {
               </>,
             ]}
           />
-          {CV.map((block) => (
-            <div className="cv-block" key={block.k}>
-              <div className="rule" data-rv="rule" />
-              <div className="cv-k">
-                <span className="label">{block.k}</span>
-                <b>{block.title}</b>
+          <div className="cv-timeline" aria-label="Career and education timeline">
+            {[{ year: "2026", names: ["M.Sc. Industrial Design Engineering", "Chalmers Formula Student", "Head Waiter, Grand Curiosa"] }, { year: "2025", names: ["Cashier"] }, { year: "2024", names: ["Art Director"] }, { year: "2023", names: ["B.Sc. Industrial Design Engineering", "Unit Manager", "Maths Tutor"] }].map((period) => (
+              <div className="timeline-period" key={period.year}>
+                <div className="timeline-year display" data-rv="up">{period.year}<span className="timeline-year-dot" aria-hidden="true" /></div>
+                <div className="timeline-events">
+                  {period.names.map((name) => {
+                    const block = CV.find((group) => group.items.some((item) => item.what === name));
+                    const item = block?.items.find((entry) => entry.what === name);
+                    if (!item) return null;
+                    return <article className="timeline-event" key={name} data-rv="up">
+                      <div className="label timeline-meta"><span>{block?.title}</span><span>{item.when}</span></div>
+                      <h3>{item.what}</h3>
+                      {item.where ? <p className="label dim">{item.where}</p> : null}
+                      {item.points ? <ul>{item.points.map((point) => <li key={point}>{point}</li>)}</ul> : null}
+                    </article>;
+                  })}
+                </div>
               </div>
-              <div className="cv-items">
-                {block.items.map((it) => (
-                  <div className="cv-item" key={it.what} data-rv="up">
-                    <div className="cv-when">{it.when}</div>
-                    <div className="cv-what">
-                      <h3>{it.what}</h3>
-                      {it.where ? <p className="where label dim">{it.where}</p> : null}
-                      {it.points ? (
-                        <ul>
-                          {it.points.map((pt) => (
-                            <li key={pt}>{pt}</li>
-                          ))}
-                        </ul>
-                      ) : null}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
+          <div className="timeline-notes">
+            <h3 className="label">Certified &amp; awarded</h3>
+            {CV.find((block) => block.k === "D")?.items.map((item) => <div key={item.what}><h4>{item.what}</h4><p className="dim">{item.where}</p></div>)}
+          </div>
           <div className="cv-block">
             <div className="rule" data-rv="rule" />
             <div className="cv-k">
