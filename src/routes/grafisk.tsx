@@ -67,14 +67,28 @@ function GalleryPage() {
     const sheet = root.querySelector<HTMLElement>(".g-sheet");
     if (!sheet) return;
     let raf = 0;
+    let current = 0;
+    let target = 0;
+    let running = false;
     const update = () => {
       raf = 0;
       const rect = sheet.getBoundingClientRect();
       const raw = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / (window.innerHeight * 0.52)));
       const eased = raw * raw * (3 - 2 * raw);
-      const next = eased.toFixed(3);
-      if (root.style.getPropertyValue("--showcase-p") !== next) {
-        root.style.setProperty("--showcase-p", next);
+      target = eased;
+      running = true;
+      tick();
+    };
+    const tick = () => {
+      if (!running) return;
+      const next = current + (target - current) * 0.16;
+      current = Math.abs(target - next) < 0.001 ? target : next;
+      root.style.setProperty("--showcase-p", current.toFixed(4));
+      if (Math.abs(target - current) > 0.001) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        running = false;
+        raf = 0;
       }
     };
     const schedule = () => {

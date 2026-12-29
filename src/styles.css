@@ -850,8 +850,9 @@ body { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.5; ove
     oklch(0.13 0.045 300)
   );
   opacity: calc(var(--showcase-p, 0) * 1);
-  transition: opacity 0.08s linear;
+  transition: none;
   z-index: 0;
+  will-change: opacity;
 }
 .ar.archive-page .g-hero {
   background: var(--ink);
@@ -881,14 +882,6 @@ body { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.5; ove
 .ar .filter-btn sup { margin-left: 0.4em; opacity: 0.7; }
 .ar .g-sheet {
   background:
-    radial-gradient(circle at 3% 27%, oklch(0.88 0.045 300 / calc(var(--showcase-p, 0) * 0.11)) 0 0.9px, transparent 1.9px),
-    radial-gradient(circle at 12% 46%, oklch(0.88 0.045 300 / calc(var(--showcase-p, 0) * 0.14)) 0 1.2px, transparent 2.2px),
-    radial-gradient(circle at 24% 74%, oklch(0.88 0.045 300 / calc(var(--showcase-p, 0) * 0.12)) 0 1px, transparent 2px),
-    radial-gradient(circle at 35% 25%, oklch(0.88 0.045 300 / calc(var(--showcase-p, 0) * 0.10)) 0 0.8px, transparent 1.8px),
-    radial-gradient(circle at 48% 68%, oklch(0.88 0.045 300 / calc(var(--showcase-p, 0) * 0.13)) 0 1.1px, transparent 2.1px),
-    radial-gradient(circle at 59% 17%, oklch(0.88 0.045 300 / calc(var(--showcase-p, 0) * 0.15)) 0 1.3px, transparent 2.3px),
-    radial-gradient(circle at 68% 76%, oklch(0.88 0.045 300 / calc(var(--showcase-p, 0) * 0.12)) 0 1px, transparent 2px),
-    radial-gradient(circle at 81% 35%, oklch(0.88 0.045 300 / calc(var(--showcase-p, 0) * 0.14)) 0 1.2px, transparent 2.2px),
     linear-gradient(
       135deg,
       oklch(calc(0.015 + var(--showcase-p, 0) * 0.115) 0.045 300),
