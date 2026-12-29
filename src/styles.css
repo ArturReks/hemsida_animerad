@@ -815,19 +815,18 @@ body { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.5; ove
   position: relative;
   isolation: isolate;
 }
-.ar.archive-page .archive-field-dots, .ar.archive-page .g-hero .orb, .ar.archive-page .duo::after { background-image: radial-gradient(circle, currentColor 2px, transparent 2.4px); background-size: var(--archive-dot) var(--archive-dot); }
-.ar.archive-page .archive-field-dots { color: var(--haze); }
+.ar.archive-page .g-hero .orb, .ar.archive-page .duo::after { background-image: radial-gradient(circle, currentColor 2px, transparent 2.4px); background-size: var(--archive-dot) var(--archive-dot); }
 .ar.archive-page .g-hero .orb { color: var(--gallery-cobalt); opacity: 0.42; }
 .ar.archive-page .duo::after { color: var(--ink); }
-.ar .archive-field { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.ar .archive-field-dots { position: absolute; inset: 0; mask-image: radial-gradient(circle 340px at var(--bg-x, 70%) var(--bg-y, 25%), var(--ink) 20%, transparent); opacity: calc(var(--bg-active, 0) * 0.6); transition: opacity 0.45s ease; }
-.ar .archive-field::after { content: ""; position: absolute; left: var(--bg-x, 70%); top: var(--bg-y, 25%); width: 320px; height: 320px; border: 1px solid var(--acid); border-radius: 50%; transform: translate(-50%, -50%); opacity: calc(var(--bg-active, 0) * 0.3); transition: opacity 0.45s ease; }
 .ar .g-hero, .ar .g-sheet, .ar .g-foot { position: relative; z-index: 1; }
 .ar.archive-page .nav { color: var(--haze); }
 .ar.archive-page .nav.solid { background: color-mix(in oklab, var(--night) 94%, transparent); }
 .ar.archive-page .nav-logo em { color: inherit; }
-.ar.archive-page .grain,
-.ar.archive-page .cursor { display: none !important; }
+.ar.archive-page .grain { display: none !important; }
+.ar.archive-page .cursor {
+  background: var(--haze);
+  mix-blend-mode: difference;
+}
 .ar .g-hero {
   min-height: 100svh;
   box-sizing: border-box;
@@ -843,15 +842,10 @@ body { font-family: var(--font-serif); font-size: 1.12rem; line-height: 1.5; ove
   content: "";
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    oklch(0.13 0.045 300),
-    oklch(0.13 0.045 300)
-  );
-  opacity: calc(var(--showcase-p, 0) * 1);
-  transition: none;
   z-index: 0;
+  pointer-events: none;
+  background: oklch(0.13 0.045 300);
+  opacity: var(--showcase-p, 0);
   will-change: opacity;
 }
 .ar.archive-page .g-hero {

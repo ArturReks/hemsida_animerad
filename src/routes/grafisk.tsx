@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import * as zod from "zod";
 
 import { galleryImages } from "@/assets/media";
@@ -41,18 +41,6 @@ function GalleryPage() {
   const [lightIndex, setLightIndex] = useState<number | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const ref = useSiteMotion(filter);
-  const background = useRef<HTMLDivElement>(null);
-
-  function moveBackground(e: PointerEvent<HTMLDivElement>) {
-    if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const el = background.current;
-    if (!el) return;
-    el.style.setProperty("--bg-x", `${e.clientX}px`);
-    el.style.setProperty("--bg-y", `${e.clientY}px`);
-    el.style.setProperty("--bg-active", "1");
-    e.currentTarget.style.setProperty("--bg-dx", `${(e.clientX / window.innerWidth - 0.5) * 120}px`);
-    e.currentTarget.style.setProperty("--bg-dy", `${(e.clientY / window.innerHeight - 0.5) * 90}px`);
-  }
 
   useEffect(
     () => () => {
@@ -67,28 +55,16 @@ function GalleryPage() {
     const sheet = root.querySelector<HTMLElement>(".g-sheet");
     if (!sheet) return;
     let raf = 0;
-    let current = 0;
-    let target = 0;
-    let running = false;
+    let last = -1;
     const update = () => {
       raf = 0;
       const rect = sheet.getBoundingClientRect();
       const raw = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / (window.innerHeight * 0.52)));
       const eased = raw * raw * (3 - 2 * raw);
-      target = eased;
-      running = true;
-      tick();
-    };
-    const tick = () => {
-      if (!running) return;
-      const next = current + (target - current) * 0.16;
-      current = Math.abs(target - next) < 0.001 ? target : next;
-      root.style.setProperty("--showcase-p", current.toFixed(4));
-      if (Math.abs(target - current) > 0.001) {
-        raf = requestAnimationFrame(tick);
-      } else {
-        running = false;
-        raf = 0;
+      const next = Math.round(eased * 100) / 100;
+      if (next !== last) {
+        last = next;
+        root.style.setProperty("--showcase-p", next.toFixed(2));
       }
     };
     const schedule = () => {
@@ -101,6 +77,57 @@ function GalleryPage() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       if (raf) cancelAnimationFrame(raf);
+    };
+  }, [ref]);
+
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    let motionFrame = 0;
+    const smoothScrollTo = (top: number, duration = 700) => {
+      if (motionFrame) cancelAnimationFrame(motionFrame);
+      const start = window.scrollY;
+      const distance = top - start;
+      const startedAt = performance.now();
+      const ease = (t: number) => t < 0.5
+        ? 4 * t * t * t
+        : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+      window.scrollTo({ top: start + distance * ease(0.035), behavior: "instant" });
+      const step = (now: number) => {
+        const elapsed = Math.min(1, (now - startedAt) / duration);
+        window.scrollTo({ top: start + distance * ease(elapsed), behavior: "instant" });
+        if (elapsed < 1) {
+          motionFrame = requestAnimationFrame(step);
+        } else {
+          motionFrame = 0;
+        }
+      };
+      motionFrame = requestAnimationFrame(step);
+    };
+
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey) return;
+
+      const hero = root.querySelector<HTMLElement>(".g-hero");
+      const sheet = root.querySelector<HTMLElement>(".g-sheet");
+      if (!hero || !sheet) return;
+
+      const heroRect = hero.getBoundingClientRect();
+      const sheetRect = sheet.getBoundingClientRect();
+      if (event.deltaY > 30 && heroRect.top <= 1 && heroRect.bottom > window.innerHeight * 0.55) {
+        event.preventDefault();
+        smoothScrollTo(window.scrollY + sheetRect.top, 700);
+      } else if (event.deltaY < -30 && sheetRect.top >= -2 && sheetRect.top < window.innerHeight * 0.35) {
+        event.preventDefault();
+        smoothScrollTo(window.scrollY + heroRect.top, 700);
+      }
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      if (motionFrame) cancelAnimationFrame(motionFrame);
     };
   }, [ref]);
 
@@ -147,8 +174,7 @@ function GalleryPage() {
   ];
 
   return (
-    <div className="ar archive-page" ref={ref} onPointerMove={moveBackground} onPointerLeave={() => background.current?.style.setProperty("--bg-active", "0")}>
-      <div className="archive-field" ref={background} aria-hidden="true"><div className="archive-field-dots" /></div>
+    <div className="ar archive-page" ref={ref}>
       <Atmosphere />
       <SiteNav />
 
