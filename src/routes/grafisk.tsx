@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { z } from "zod";
+import * as zod from "zod";
 
 import { galleryImages } from "@/assets/media";
 import { Lightbox } from "@/components/portfolio/Lightbox";
@@ -19,7 +19,7 @@ const FILTERS: { value: Filter; label: string }[] = [
 ];
 
 export const Route = createFileRoute("/grafisk")({
-  validateSearch: z.object({ filter: z.string().optional() }),
+  validateSearch: zod.object({ filter: zod.string().optional() }),
   head: () => ({
     meta: [
       { title: TITLE },
