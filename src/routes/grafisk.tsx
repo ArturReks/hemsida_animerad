@@ -61,6 +61,35 @@ function GalleryPage() {
     [],
   );
 
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const sheet = root.querySelector<HTMLElement>(".g-sheet");
+    if (!sheet) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const rect = sheet.getBoundingClientRect();
+      const raw = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / (window.innerHeight * 0.52)));
+      const eased = raw * raw * (3 - 2 * raw);
+      const next = eased.toFixed(3);
+      if (root.style.getPropertyValue("--showcase-p") !== next) {
+        root.style.setProperty("--showcase-p", next);
+      }
+    };
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [ref]);
+
   const visible = galleryImages.filter((img) => filter === "alla" || img.category === filter);
   const count = visible.length;
   const counts: Record<Filter, number> = {
@@ -89,6 +118,19 @@ function GalleryPage() {
     [count],
   );
   const close = useCallback(() => setLightIndex(null), []);
+  const photoTitles = [
+    "My Favourite Shade of Blue",
+    "Held in Light",
+    "Blue Distance",
+    "Passing Shadow",
+    "Still Hours",
+    "First Light",
+    "After Rain",
+    "Far Edge",
+    "Between Places",
+    "Late Portrait",
+    "Jämtd 2025",
+  ];
 
   return (
     <div className="ar archive-page" ref={ref} onPointerMove={moveBackground} onPointerLeave={() => background.current?.style.setProperty("--bg-active", "0")}>
@@ -113,7 +155,6 @@ function GalleryPage() {
           ]}
         />
         <div className="g-bar">
-          <span className="g-play-hint label">Move to play · Hover for colour</span>
           <div className="filters" role="group" aria-label="Filter works">
             {FILTERS.map((f) => (
               <button
@@ -132,33 +173,39 @@ function GalleryPage() {
         </div>
       </header>
 
-      <main className="g-sheet" aria-label="Visual archive">
+      <main className="g-sheet" data-p="" aria-label="Visual archive">
       <div className="gallery" style={{ opacity: fading ? 0 : 1 }}>
         {visible.map((img, i) => {
-          const tag = (img.category === "grafisk" ? "GD." : "PH.") + String(galleryImages.filter((g) => g.category === img.category).indexOf(img) + 1).padStart(2, "0");
+          const photoIndex = galleryImages.filter((g) => g.category === "foto").indexOf(img);
+          const title = img.category === "grafisk"
+            ? "Chalmers Promotion 2026"
+            : photoTitles[photoIndex] ?? `Photography ${String(photoIndex + 1).padStart(2, "0")}`;
           return (
             <button
               type="button"
               className={`g-item ${img.category === "grafisk" ? "g-graphic" : "g-photo"}`}
-              style={{ "--plate": `'${String(i + 1).padStart(2, "0")}'` } as CSSProperties}
               key={`${filter}-${img.thumb}`}
-              aria-label={`Open ${tag}`}
-              data-cursor="View"
+              aria-label={`Open ${title}`}
               onClick={() => setLightIndex(i)}
             >
-              <span className="g-mount">
+              <span
+                className="g-mount"
+                style={{
+                  "--ar": `${img.width} / ${img.height}`,
+                  "--mount-width": img.width < img.height ? "min(55svh, 720px)" : "min(82vw, 900px)",
+                } as CSSProperties}
+              >
               <Duo
                 src={img.full}
-                alt={img.category === "grafisk" ? `Graphic design work ${tag}` : `Photograph ${tag}`}
-                mode="hover"
-                tactile
-                reveal="clip"
+                alt={title}
+                mode="static"
                 eager={i === 0}
                 width={img.width}
                 height={img.height}
                 style={{ "--ar": `${img.width} / ${img.height}` } as CSSProperties}
               />
-              <span className="g-inspect" aria-hidden="true">↗</span>
+              <span className="g-shade" aria-hidden="true" />
+              <span className="g-title" aria-hidden="true">{title}</span>
               </span>
             </button>
           );

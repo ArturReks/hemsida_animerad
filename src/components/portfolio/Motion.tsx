@@ -22,6 +22,29 @@ export function useSiteMotion(key: string = "") {
       });
     };
     revealVisible();
+
+    if (root.classList.contains("archive-page")) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        reveals.forEach((el) => el.classList.add("in"));
+        return;
+      }
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { threshold: 0, rootMargin: "100px 0px" },
+      );
+      reveals.forEach((el) => {
+        if (!el.classList.contains("in")) io.observe(el);
+      });
+      return () => io.disconnect();
+    }
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       reveals.forEach((el) => el.classList.add("in"));
       timeline.forEach((el) => el.style.setProperty("--travel", "1"));
